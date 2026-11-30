@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Environment & Secrets (NEVER commit credentials or script IDs)
+.env
+.env.local
+.env.*.local
+.clasp.json
+.clasprc.json
+
+# Logs & Temporary Files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE caches
+.vscode/*.log
+.idea/

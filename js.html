@@ -3994,15 +3994,154 @@
 
     if (viewId === 'viewLanding') {
       initLandingExperience();
-    } else if (viewId === 'viewMain') {
-      switchTab('Home');
+      startLandingHeroTyping();
+    } else {
+      stopLandingHeroTyping();
+      if (viewId === 'viewMain') {
+        switchTab('Home');
+      }
     }
   }
 
   /* ========================================================
-     LANDING PAGE CONTROLLER (NAVIGASI, SCROLL REVEAL & TILT)
+     LANDING PAGE CONTROLLER (NAVIGASI, SCROLL REVEAL, TYPING & 360°)
      ======================================================== */
   let landingExperienceInitialized = false;
+  let landingHeroTypingTimer = null;
+
+  function stopLandingHeroTyping() {
+    if (landingHeroTypingTimer) {
+      clearTimeout(landingHeroTypingTimer);
+      landingHeroTypingTimer = null;
+    }
+  }
+
+  function startLandingHeroTyping() {
+    stopLandingHeroTyping();
+
+    var lineEls = [
+      document.getElementById('lpHeroLine1'),
+      document.getElementById('lpHeroLine2'),
+      document.getElementById('lpHeroLine3')
+    ];
+    var cursorEls = [
+      document.getElementById('lpHeroCursor1'),
+      document.getElementById('lpHeroCursor2'),
+      document.getElementById('lpHeroCursor3')
+    ];
+    var headingEl = document.getElementById('lpHeroHeading');
+    if (!lineEls[0] || !lineEls[1] || !lineEls[2]) return;
+
+    var phraseSets = [
+      ['Presensi.', 'Bisyaroh.', 'Terpadu.'],
+      ['Digital.', 'Presisi.', 'Amanah.'],
+      ['Cepat.', 'Transparan.', 'Modern.'],
+      ['Satu Akun.', 'Semua Unit.', 'YIQUL.'],
+      ['Biometrik.', 'GPS Akurat.', 'Real-Time.']
+    ];
+
+    function setActiveCursor(activeIdx) {
+      for (var i = 0; i < cursorEls.length; i++) {
+        if (!cursorEls[i]) continue;
+        if (i === activeIdx) cursorEls[i].classList.remove('is-hidden');
+        else cursorEls[i].classList.add('is-hidden');
+      }
+    }
+
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      lineEls[0].textContent = phraseSets[0][0];
+      lineEls[1].textContent = phraseSets[0][1];
+      lineEls[2].textContent = phraseSets[0][2];
+      setActiveCursor(-1);
+      return;
+    }
+
+    var setIndex = 0;
+    var lineIndex = 2;
+    var charIndex = phraseSets[0][2].length;
+    var phase = 'hold'; // 'typing' | 'hold' | 'deleting'
+
+    lineEls[0].textContent = phraseSets[0][0];
+    lineEls[1].textContent = phraseSets[0][1];
+    lineEls[2].textContent = phraseSets[0][2];
+    setActiveCursor(2);
+
+    function stepTyping() {
+      var vLanding = document.getElementById('viewLanding');
+      if (!vLanding || vLanding.classList.contains('hidden')) {
+        landingHeroTypingTimer = null;
+        return;
+      }
+
+      var currentSet = phraseSets[setIndex % phraseSets.length];
+
+      if (phase === 'hold') {
+        phase = 'deleting';
+        lineIndex = 2;
+        charIndex = currentSet[2].length;
+        setActiveCursor(2);
+        landingHeroTypingTimer = setTimeout(stepTyping, 1950);
+        return;
+      }
+
+      if (phase === 'deleting') {
+        if (charIndex > 0) {
+          charIndex--;
+          lineEls[lineIndex].textContent = currentSet[lineIndex].substring(0, charIndex);
+          setActiveCursor(lineIndex);
+          landingHeroTypingTimer = setTimeout(stepTyping, 28);
+          return;
+        }
+
+        if (lineIndex > 0) {
+          lineIndex--;
+          charIndex = currentSet[lineIndex].length;
+          setActiveCursor(lineIndex);
+          landingHeroTypingTimer = setTimeout(stepTyping, 55);
+          return;
+        }
+
+        // Semua 3 baris sudah terhapus → lanjut ke kalimat berikutnya
+        setIndex = (setIndex + 1) % phraseSets.length;
+        if (headingEl) {
+          headingEl.setAttribute('aria-label', phraseSets[setIndex].join(' '));
+        }
+        phase = 'typing';
+        lineIndex = 0;
+        charIndex = 0;
+        setActiveCursor(0);
+        landingHeroTypingTimer = setTimeout(stepTyping, 260);
+        return;
+      }
+
+      // phase === 'typing'
+      var targetLine = currentSet[lineIndex];
+      if (charIndex < targetLine.length) {
+        charIndex++;
+        lineEls[lineIndex].textContent = targetLine.substring(0, charIndex);
+        setActiveCursor(lineIndex);
+        landingHeroTypingTimer = setTimeout(stepTyping, 62);
+        return;
+      }
+
+      if (lineIndex < 2) {
+        lineIndex++;
+        charIndex = 0;
+        setActiveCursor(lineIndex);
+        landingHeroTypingTimer = setTimeout(stepTyping, 120);
+        return;
+      }
+
+      // Selesai mengetik 3 baris → tahan sebentar agar nyaman dibaca
+      phase = 'hold';
+      setActiveCursor(2);
+      landingHeroTypingTimer = setTimeout(stepTyping, 220);
+    }
+
+    // Mulai siklus dengan jeda awal agar tampilan pertama langsung terbaca nyaman
+    landingHeroTypingTimer = setTimeout(stepTyping, 1700);
+  }
 
   function enterLoginFromLanding() {
     toggleLandingMobileMenu(false);
@@ -4850,4 +4989,6 @@
   window.scrollToLandingSection = scrollToLandingSection;
   window.toggleLandingMobileMenu = toggleLandingMobileMenu;
   window.initLandingExperience = initLandingExperience;
+  window.startLandingHeroTyping = startLandingHeroTyping;
+  window.stopLandingHeroTyping = stopLandingHeroTyping;
 </script>
