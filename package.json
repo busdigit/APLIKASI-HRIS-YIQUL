@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
+    "deploy:ui": "node deploy-studio.js",
     "verify": "node -e \"const fs=require('fs'),vm=require('vm');const j=fs.readFileSync('js.html','utf8').replace(/^\\s*<script[^>]*>|<\\/script>\\s*$/gi,'');new vm.Script(j);console.log('OK: js.html syntax valid');\"",
     "push": "git-push.bat",
     "push:all": "push-all.bat",
