@@ -1,0 +1,1531 @@
+<!-- VIEW 0: LANDING PAGE (GERBANG UTAMA SEBELUM LOGIN — OBSIDIAN GLASS & BENTO) -->
+<div id="viewLanding" class="lp-page">
+  <div class="lp-frame">
+
+    <!-- 1. TOP NAVIGATION BAR -->
+    <header class="lp-navbar" role="banner">
+      <a href="#lpTop" onclick="event.preventDefault(); scrollToLandingSection('lpTop');" class="lp-brand"
+        aria-label="Beranda HRIS YIQUL">
+        <div class="lp-brand-mark">
+          <img id="landingLogoImg" src="./logo.png" alt="Logo HRIS YIQUL" class="w-full h-full object-cover"
+            referrerpolicy="no-referrer"
+            onerror="this.classList.add('hidden'); var ic=document.getElementById('landingLogoIcon'); if(ic) ic.classList.remove('hidden');">
+          <i id="landingLogoIcon" class="fa-solid fa-mosque hidden" aria-hidden="true"></i>
+        </div>
+        <div class="lp-brand-text">
+          <span class="lp-brand-name">HRIS YIQUL</span>
+          <span class="lp-brand-sub">by BusDigit</span>
+        </div>
+      </a>
+
+      <!-- Navigasi Tengah (Desktop) -->
+      <nav class="lp-nav-links" aria-label="Navigasi Landing Page">
+        <button type="button" class="lp-nav-link" onclick="scrollToLandingSection('lpTop')">Beranda</button>
+        <button type="button" class="lp-nav-link" onclick="scrollToLandingSection('lpFeatures')">Fitur</button>
+        <button type="button" class="lp-nav-link" onclick="scrollToLandingSection('lpPillars')">Keunggulan</button>
+        <button type="button" class="lp-nav-link" onclick="scrollToLandingSection('lpContact')">Mulai</button>
+      </nav>
+
+      <!-- Aksi Kanan: Tema + CTA Masuk + Menu Mobile -->
+      <div class="lp-nav-actions">
+        <button type="button" id="btnLandingThemeToggle" onclick="toggleAppTheme()" class="lp-icon-btn"
+          title="Ganti Mode Gelap / Terang" aria-label="Ganti Mode Gelap atau Terang">
+          <i id="themeIconLanding" class="fa-solid fa-sun text-amber-300" aria-hidden="true"></i>
+        </button>
+
+        <button type="button" id="btnLandingNavLogin" onclick="enterLoginFromLanding()" class="lp-nav-cta">
+          <span>Masuk</span>
+        </button>
+
+        <button type="button" id="btnLandingMobileMenu" onclick="toggleLandingMobileMenu()"
+          class="lp-icon-btn lp-mobile-menu-btn" aria-label="Buka Menu Navigasi" aria-expanded="false"
+          aria-controls="lpMobileDrawer">
+          <i id="iconLandingMobileMenu" class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="lpMobileDrawer" class="lp-mobile-drawer" aria-label="Menu Navigasi Mobile">
+      <button type="button" class="lp-nav-link"
+        onclick="toggleLandingMobileMenu(false); scrollToLandingSection('lpTop')">Beranda</button>
+      <button type="button" class="lp-nav-link"
+        onclick="toggleLandingMobileMenu(false); scrollToLandingSection('lpFeatures')">Fitur Utama</button>
+      <button type="button" class="lp-nav-link"
+        onclick="toggleLandingMobileMenu(false); scrollToLandingSection('lpPillars')">Keunggulan</button>
+      <button type="button" class="lp-nav-link"
+        onclick="toggleLandingMobileMenu(false); scrollToLandingSection('lpContact')">Akses Aplikasi</button>
+    </nav>
+
+    <!-- 2. HERO SHOWCASE CARD (EDITORIAL + 3D SCULPTURAL LIQUID GLASS) -->
+    <main id="lpTop">
+      <section class="lp-hero" aria-labelledby="lpHeroHeading">
+        <div class="lp-hero-grid">
+          <!-- Kolom Kiri: Headline & CTA -->
+          <div>
+            <div class="lp-hero-eyebrow">
+              <span class="lp-live-dot" aria-hidden="true"></span>
+              <span>Yayasan Islam Qudwatul Ummah Lebak</span>
+            </div>
+
+            <h1 id="lpHeroHeading" class="lp-hero-title">
+              <span>Presensi.</span>
+              <span>Bisyaroh.</span>
+              <span class="lp-accent-line">Terpadu.</span>
+            </h1>
+
+            <p class="lp-hero-desc">
+              Platform HRIS modern dalam satu akun untuk Dewan Guru, Staf, dan Pengurus YIQUL. Kelola presensi biometrik GPS, slip bisyaroh digital, cuti, dan analitik kehadiran secara cepat, transparan, dan aman.
+            </p>
+
+            <div class="lp-hero-actions">
+              <button type="button" id="btnLandingHeroLogin" onclick="enterLoginFromLanding()" class="lp-btn-primary">
+                <span>Masuk Aplikasi</span>
+                <i class="fa-solid fa-arrow-right text-xs lp-arrow-icon" aria-hidden="true"></i>
+              </button>
+
+              <button type="button" onclick="scrollToLandingSection('lpFeatures')" class="lp-btn-secondary">
+                <span class="lp-btn-circle" aria-hidden="true">
+                  <i class="fa-solid fa-asterisk"></i>
+                </span>
+                <span>Jelajahi Fitur</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Visual 3D Sculptural Liquid-Glass Emblem -->
+          <div class="lp-hero-visual" aria-hidden="true">
+            <div id="lpHeroSculpture" class="lp-sculpture-wrap">
+              <svg class="lp-sculpture-svg" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="lpHeroAuraGold" cx="56%" cy="46%" r="52%">
+                    <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.45" />
+                    <stop offset="52%" stop-color="#93C5FD" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="lpTubeBody" x1="50" y1="30" x2="310" y2="290" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1E2436" />
+                    <stop offset="28%" stop-color="#0B0E17" />
+                    <stop offset="54%" stop-color="#334155" />
+                    <stop offset="78%" stop-color="#0A0D15" />
+                    <stop offset="100%" stop-color="#1E293B" />
+                  </linearGradient>
+                  <linearGradient id="lpTubeMid" x1="70" y1="40" x2="295" y2="270" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.65" />
+                    <stop offset="30%" stop-color="#1E293B" stop-opacity="0.2" />
+                    <stop offset="55%" stop-color="#E2E8F0" stop-opacity="0.72" />
+                    <stop offset="78%" stop-color="#3B82F6" stop-opacity="0.38" />
+                    <stop offset="100%" stop-color="#FDE68A" stop-opacity="0.58" />
+                  </linearGradient>
+                  <linearGradient id="lpTubeSpecular" x1="65" y1="25" x2="295" y2="275" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+                    <stop offset="35%" stop-color="#CBD5E1" stop-opacity="0.35" />
+                    <stop offset="62%" stop-color="#FFFFFF" stop-opacity="0.92" />
+                    <stop offset="100%" stop-color="#FEF08A" stop-opacity="0.75" />
+                  </linearGradient>
+                  <linearGradient id="lpTubeRim" x1="280" y1="40" x2="80" y2="280" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.7" />
+                    <stop offset="50%" stop-color="#FDE68A" stop-opacity="0.5" />
+                    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.75" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Ambient Glow Disc -->
+                <circle cx="184" cy="162" r="134" fill="url(#lpHeroAuraGold)" />
+
+                <!-- Soft Ambient Floor Shadow -->
+                <ellipse cx="185" cy="288" rx="92" ry="14" fill="#05070D" fill-opacity="0.58" />
+
+                <!-- 3D Liquid-Glass Sculptural Ribbon (Obsidian + Chrome Specular Layers) -->
+                <g transform="rotate(-10 180 160)">
+                  <!-- Outer Dark Obsidian Mass -->
+                  <path d="M72 132 L160 54 C180 36 212 52 204 78 L154 226 C146 252 178 268 198 250 L288 168"
+                    stroke="url(#lpTubeBody)" stroke-width="58" stroke-linecap="round" stroke-linejoin="round" />
+
+                  <!-- Outer Glass Rim Halo -->
+                  <path d="M72 132 L160 54 C180 36 212 52 204 78 L154 226 C146 252 178 268 198 250 L288 168"
+                    stroke="url(#lpTubeRim)" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"
+                    stroke-opacity="0.22" />
+
+                  <!-- Metallic Depth Sheen -->
+                  <path d="M72 132 L160 54 C180 36 212 52 204 78 L154 226 C146 252 178 268 198 250 L288 168"
+                    stroke="url(#lpTubeMid)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+
+                  <!-- Deep Inner Obsidian Core -->
+                  <path d="M75 135 L162 58 C180 42 206 56 199 80 L151 224 C144 248 174 262 194 246 L284 166"
+                    stroke="#090D16" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"
+                    stroke-opacity="0.72" />
+
+                  <!-- Razor-Sharp Top Gloss Highlight -->
+                  <path d="M68 124 L156 46 C175 30 202 42 199 66 L149 216 C142 240 172 254 192 238 L282 158"
+                    stroke="url(#lpTubeSpecular)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                  <!-- Secondary Fine Specular Accent -->
+                  <path d="M84 139 L154 76" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.5"
+                    stroke-linecap="round" />
+                  <path d="M204 248 L278 182" stroke="#93C5FD" stroke-opacity="0.65" stroke-width="3"
+                    stroke-linecap="round" />
+                </g>
+
+                <!-- Floating Specular Orbs -->
+                <circle cx="292" cy="78" r="7" fill="#FEF3C7" fill-opacity="0.82" />
+                <circle cx="64" cy="236" r="5" fill="#93C5FD" fill-opacity="0.72" />
+              </svg>
+
+              <!-- Floating Status Glass Chips -->
+              <div class="lp-float-chip lp-float-chip-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>Biometrik &amp; GPS Aktif</span>
+              </div>
+              <div class="lp-float-chip lp-float-chip-2">
+                <i class="fa-solid fa-file-invoice-dollar text-amber-300 text-xs"></i>
+                <span>Slip Bisyaroh Real-Time</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. BENTO FEATURE GRID (8 KARTU FITUR ASLI HRIS YIQUL — RITME SS 2) -->
+      <section id="lpFeatures" aria-labelledby="lpFeaturesHeading">
+        <div class="lp-section-header lp-reveal">
+          <div>
+            <p class="lp-section-kicker">Ekosistem Modul YIQUL</p>
+            <h2 id="lpFeaturesHeading" class="lp-section-title">Semua Kebutuhan HRIS dalam Satu Akun</h2>
+          </div>
+          <p class="lp-section-hint">Klik kartu mana saja untuk masuk ke aplikasi</p>
+        </div>
+
+        <div class="lp-bento-grid">
+          <!-- CARD 1: Ice Blue Light — Presensi Biometrik -->
+          <button type="button" onclick="enterLoginFromLanding()" class="lp-bento-card lp-card-ice lp-reveal">
+            <div class="lp-bento-icon-stage" aria-hidden="true">
+              <svg class="lp-bento-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="c1Glass" x1="15" y1="15" x2="95" y2="95" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+                    <stop offset="45%" stop-color="#BFDBFE" stop-opacity="0.75" />
+                    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.9" />
+                  </linearGradient>
+                  <linearGradient id="c1Core" x1="28" y1="28" x2="82" y2="82" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1E3A8A" />
+                    <stop offset="100%" stop-color="#3B82F6" />
+                  </linearGradient>
+                </defs>
+                <rect x="18" y="24" width="74" height="60" rx="18" fill="url(#c1Glass)" stroke="#FFFFFF"
+                  stroke-width="2.5" />
+                <circle cx="55" cy="54" r="19" fill="url(#c1Core)" stroke="#E0F2FE" stroke-width="3" />
+                <circle cx="55" cy="54" r="9" fill="#93C5FD" fill-opacity="0.85" />
+                <circle cx="50" cy="49" r="3.5" fill="#FFFFFF" />
+                <rect x="38" y="16" width="34" height="10" rx="5" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="1.5" />
+                <circle cx="78" cy="36" r="4" fill="#34D399" />
+              </svg>
+            </div>
+            <div class="lp-bento-body">
+              <h3 class="lp-bento-title">Presensi Biometrik</h3>
+              <p class="lp-bento-desc">Absensi masuk &amp; pulang instan dengan verifikasi kamera selfie langsung dari ponsel atau desktop.</p>
+            </div>
+          </button>
+
+          <!-- CARD 2: Deep Slate Dark — Geofence GPS -->
+          <button type="button" onclick="enterLoginFromLanding()" class="lp-bento-card lp-card-slate lp-reveal">
+            <div class="lp-bento-icon-stage" aria-hidden="true">
+              <svg class="lp-bento-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="c2Pin" x1="30" y1="14" x2="80" y2="86" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#E0E7FF" />
+                    <stop offset="50%" stop-color="#818CF8" />
+                    <stop offset="100%" stop-color="#4338CA" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="55" cy="86" rx="32" ry="10" fill="#6366F1" fill-opacity="0.28" stroke="#A5B4FC"
+                  stroke-opacity="0.5" stroke-width="1.8" />
+                <ellipse cx="55" cy="86" rx="18" ry="5.5" fill="#818CF8" fill-opacity="0.45" />
+                <path d="M55 16C39 16 27 28 27 44C27 64 55 86 55 86C55 86 83 64 83 44C83 28 71 16 55 16Z"
+                  fill="url(#c2Pin)" stroke="#EEF2FF" stroke-opacity="0.65" stroke-width="2" />
+                <circle cx="55" cy="43" r="11" fill="#1E1B4B" />
+                <circle cx="55" cy="43" r="5" fill="#C7D2FE" />
+                <path d="M40 28C43 24 48 21 54 21" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"
+                  stroke-opacity="0.75" />
+              </svg>
+            </div>
+            <div class="lp-bento-body">
+              <h3 class="lp-bento-title">Geofence GPS</h3>
+              <p class="lp-bento-desc">Validasi titik koordinat &amp; radius lingkungan sekolah YIQUL otomatis dengan peta interaktif.</p>
+            </div>
+          </button>
+
+          <!-- CARD 3: Frosted Silver — Bisyaroh & Slip PDF -->
+          <button type="button" onclick="enterLoginFromLanding()" class="lp-bento-card lp-card-silver lp-reveal">
+            <div class="lp-bento-icon-stage" aria-hidden="true">
+              <svg class="lp-bento-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="c3Paper" x1="20" y1="16" x2="88" y2="94" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="65%" stop-color="#E2E8F0" />
+                    <stop offset="100%" stop-color="#CBD5E1" />
+                  </linearGradient>
+                  <linearGradient id="c3Coin" x1="60" y1="54" x2="94" y2="88" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FEF08A" />
+                    <stop offset="100%" stop-color="#D97706" />
+                  </linearGradient>
+                </defs>
+                <rect x="24" y="18" width="56" height="72" rx="14" fill="url(#c3Paper)" stroke="#FFFFFF"
+                  stroke-width="2" />
+                <rect x="35" y="34" width="34" height="6" rx="3" fill="#94A3B8" />
+                <rect x="35" y="47" width="24" height="5" rx="2.5" fill="#CBD5E1" />
+                <rect x="35" y="59" width="28" height="5" rx="2.5" fill="#CBD5E1" />
+                <circle cx="75" cy="72" r="17" fill="url(#c3Coin)" stroke="#FEF9C3" stroke-width="2.5" />
+                <path d="M69 72L73.5 76.5L82 67.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="lp-bento-body">
+              <h3 class="lp-bento-title">Bisyaroh &amp; Slip PDF</h3>
+              <p class="lp-bento-desc">Rincian tunjangan, potongan, total bisyaroh tahunan YTD, hingga cetak &amp; unduh PDF sekali klik.</p>
+            </div>
+          </button>
+
+          <!-- CARD 4: Cobalt & Teal Glow — Cuti, Izin & Sakit -->
+          <button type="button" onclick="enterLoginFromLanding()" class="lp-bento-card lp-card-cobalt lp-reveal">
+            <div class="lp-bento-icon-stage" aria-hidden="true">
+              <svg class="lp-bento-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="c4Cloud" x1="20" y1="24" x2="92" y2="84" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#60A5FA" />
+                    <stop offset="50%" stop-color="#2563EB" />
+                    <stop offset="100%" stop-color="#1D4ED8" />
+                  </linearGradient>
+                  <radialGradient id="c4Orb" cx="40%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#A5F3FC" />
+                    <stop offset="55%" stop-color="#38BDF8" />
+                    <stop offset="100%" stop-color="#0284C7" />
+                  </radialGradient>
+                </defs>
+                <path
+                  d="M32 76H78C87.4 76 95 68.4 95 59C95 50.3 88.4 43.1 80 42.1C77.5 29.5 66.4 20 53 20C38.1 20 26 32.1 26 47C26 47.6 26 48.2 26.1 48.8C19.2 50.7 14 57 14 64.5C14 70.9 19.2 76 25.5 76H32Z"
+                  fill="url(#c4Cloud)" stroke="#93C5FD" stroke-opacity="0.55" stroke-width="2" />
+                <circle cx="56" cy="58" r="16" fill="url(#c4Orb)" stroke="#E0F2FE" stroke-opacity="0.8"
+                  stroke-width="2" />
+                <path d="M50 58L54.2 62.2L63 53.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="lp-bento-body">
+              <h3 class="lp-bento-title">Cuti, Izin &amp; Sakit</h3>
+              <p class="lp-bento-desc">Pengajuan ketidakhadiran tanpa kertas dengan sisa kuota cuti real-time dan persetujuan cepat.</p>
+            </div>
+          </button>
+
+          <!-- CARD 5: Soft Pearl Light — Analitik Kehadiran (3D Blue Cylinders ala SS 2) -->
+          <button type="button" onclick="enterLoginFromLanding()" class="lp-bento-card lp-card-pearl lp-reveal">
+            <div class="lp-bento-icon-stage" aria-hidden="true">
+              <svg class="lp-bento-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="c5Bar" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#60A5FA" />
+                    <stop offset="50%" stop-color="#2563EB" />
+                    <stop offset="100%" stop-color="#1E3A8A" />
+                  </linearGradient>
+                </defs>
+                <!-- Left Cylinder -->
+                <rect x="20" y="48" width="18" height="38" rx="6" fill="url(#c5Bar)" />
+                <ellipse cx="29" cy="48" rx="9" ry="3.8" fill="#BFDBFE" />
+                <!-- Center Tall Cylinder -->
+                <rect x="44" y="24" width="22" height="62" rx="7" fill="url(#c5Bar)" />
+                <ellipse cx="55" cy="24" rx="11" ry="4.5" fill="#DBEAFE" />
+                <!-- Right Medium Cylinder -->
+                <rect x="72" y="38" width="18" height="48" rx="6" fill="url(#c5Bar)" />
+                <ellipse cx="81" cy="38" rx="9" ry="3.8" fill="#93C5FD" />
+                <!-- Front Mini Accent Cylinder -->
+                <rect x="57" y="62" width="17" height="26" rx="5" fill="#1D4ED8" stroke="#DBEAFE" stroke-width="1.2" />
+                <ellipse cx="65.5" cy="62" rx="8.5" ry="3.2" fill="#93C5FD" />
+              </svg>
+            </div>
+            <div class="lp-bento-body">
+              <h3 class="lp-bento-title">Analitik Kehadiran</h3>
+              <p class="lp-bento-desc">Rekap presensi pekanan, statistik kehadiran pribadi, serta ekspor laporan Excel &amp; PDF rapi.</p>
+            </div>
+          </button>
+
+          <!-- CARD 6: Sky Mist Light — Command Center (3D White Geometric Hub ala SS 2) -->
+          <button type="button" onclick="enterLoginFromLanding()" class="lp-bento-card lp-card-sky lp-reveal">
+            <div class="lp-bento-icon-stage" aria-hidden="true">
+              <svg class="lp-bento-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="c6White" x1="20" y1="15" x2="90" y2="95" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="60%" stop-color="#E2E8F0" />
+                    <stop offset="100%" stop-color="#94A3B8" />
+                  </linearGradient>
+                </defs>
+                <g transform="translate(55 55)">
+                  <rect x="-10" y="-36" width="20" height="72" rx="7" fill="url(#c6White)" stroke="#FFFFFF"
+                    stroke-width="1.5" />
+                  <rect x="-10" y="-36" width="20" height="72" rx="7" fill="url(#c6White)" stroke="#FFFFFF"
+                    stroke-width="1.5" transform="rotate(60)" />
+                  <rect x="-10" y="-36" width="20" height="72" rx="7" fill="url(#c6White)" stroke="#FFFFFF"
+                    stroke-width="1.5" transform="rotate(120)" />
+                  <circle cx="0" cy="0" r="10" fill="#FFFFFF" />
+                  <circle cx="0" cy="0" r="4.5" fill="#64748B" />
+                </g>
+              </svg>
+            </div>
+            <div class="lp-bento-body">
+              <h3 class="lp-bento-title">Command Center</h3>
+              <p class="lp-bento-desc">Radar kehadiran staf live, KPI harian eksekutif, dan pemantauan sesi login aktif untuk Admin.</p>
+            </div>
+          </button>
+
+          <!-- CARD 7: Warm Champagne Gold — Satu Akun & SSO (3D Ceramic Emblem ala SS 2) -->
+          <button type="button" onclick="enterLoginFromLanding()" class="lp-bento-card lp-card-champagne lp-reveal">
+            <div class="lp-bento-icon-stage" aria-hidden="true">
+              <svg class="lp-bento-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="c7Clay" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="65%" stop-color="#F1F5F9" />
+                    <stop offset="100%" stop-color="#CBD5E1" />
+                  </radialGradient>
+                </defs>
+                <circle cx="55" cy="34" r="15" fill="url(#c7Clay)" />
+                <circle cx="38" cy="57" r="14" fill="url(#c7Clay)" />
+                <circle cx="72" cy="57" r="14" fill="url(#c7Clay)" />
+                <rect x="46" y="42" width="18" height="44" rx="9" fill="url(#c7Clay)" />
+                <circle cx="55" cy="54" r="7" fill="#EAB308" fill-opacity="0.88" stroke="#FEF9C3" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="lp-bento-body">
+              <h3 class="lp-bento-title">Satu Akun &amp; SSO</h3>
+              <p class="lp-bento-desc">Masuk praktis via Akun Google atau NIP Pegawai dalam satu identitas aman lintas perangkat.</p>
+            </div>
+          </button>
+
+          <!-- CARD 8: Midnight Obsidian — Hybrid Cloud Aman (3D Glowing Gear ala SS 2) -->
+          <button type="button" onclick="enterLoginFromLanding()" class="lp-bento-card lp-card-obsidian lp-reveal">
+            <div class="lp-bento-icon-stage" aria-hidden="true">
+              <svg class="lp-bento-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="c8Glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#1E1B4B" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="c8Gear" x1="20" y1="20" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#93C5FD" />
+                    <stop offset="48%" stop-color="#4F46E5" />
+                    <stop offset="100%" stop-color="#1E1B4B" />
+                  </linearGradient>
+                </defs>
+                <circle cx="55" cy="55" r="44" fill="url(#c8Glow)" />
+                <g transform="translate(55 55)">
+                  <rect x="-8" y="-34" width="16" height="68" rx="6" fill="url(#c8Gear)" />
+                  <rect x="-8" y="-34" width="16" height="68" rx="6" fill="url(#c8Gear)" transform="rotate(45)" />
+                  <rect x="-8" y="-34" width="16" height="68" rx="6" fill="url(#c8Gear)" transform="rotate(90)" />
+                  <rect x="-8" y="-34" width="16" height="68" rx="6" fill="url(#c8Gear)" transform="rotate(135)" />
+                  <circle cx="0" cy="0" r="24" fill="url(#c8Gear)" stroke="#BFDBFE" stroke-opacity="0.7"
+                    stroke-width="2" />
+                  <circle cx="0" cy="0" r="11" fill="#0F172A" stroke="#93C5FD" stroke-width="2.5" />
+                  <circle cx="0" cy="0" r="4.5" fill="#E0F2FE" />
+                </g>
+              </svg>
+            </div>
+            <div class="lp-bento-body">
+              <h3 class="lp-bento-title">Hybrid Cloud Aman</h3>
+              <p class="lp-bento-desc">Sinkronisasi cerdas Google Workspace &amp; Firestore dengan proteksi sesi dan privasi gaji.</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. STRIP KEUNGGULAN RINGKAS -->
+      <section id="lpPillars" aria-label="Keunggulan Sistem HRIS YIQUL" class="lp-reveal">
+        <div class="lp-pillars-grid">
+          <div class="lp-pillar-card">
+            <div class="lp-pillar-icon" aria-hidden="true">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+            <div>
+              <h3 class="lp-pillar-title">Responsif di Semua Perangkat</h3>
+              <p class="lp-pillar-desc">Nyaman diakses dari Android, iPhone, tablet, maupun laptop kantor tanpa instalasi rumit.</p>
+            </div>
+          </div>
+
+          <div class="lp-pillar-card">
+            <div class="lp-pillar-icon" aria-hidden="true">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div>
+              <h3 class="lp-pillar-title">Sinkronisasi Real-Time</h3>
+              <p class="lp-pillar-desc">Presensi, pengajuan cuti, dan penerbitan slip bisyaroh langsung tercatat secara akurat.</p>
+            </div>
+          </div>
+
+          <div class="lp-pillar-card">
+            <div class="lp-pillar-icon" aria-hidden="true">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+              <h3 class="lp-pillar-title">Privasi &amp; Kontrol Peran</h3>
+              <p class="lp-pillar-desc">Pemisahan hak akses Dewan Guru, Staf, dan Admin HRD dengan fitur sembunyikan nominal gaji.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FINAL CTA BAND -->
+      <section id="lpContact" class="lp-cta-band lp-reveal" aria-labelledby="lpCtaHeading">
+        <div>
+          <h2 id="lpCtaHeading" class="lp-cta-band-title">Siap Memulai Aktivitas Hari Ini?</h2>
+          <p class="lp-cta-band-desc">
+            Masuk menggunakan Akun Google resmi atau NIP Pegawai YIQUL untuk melakukan presensi, memantau rekap kehadiran, dan mengakses slip bisyaroh Anda.
+          </p>
+        </div>
+        <button type="button" onclick="enterLoginFromLanding()" class="lp-btn-primary shrink-0">
+          <span>Masuk ke HRIS YIQUL</span>
+          <i class="fa-solid fa-arrow-right text-xs lp-arrow-icon" aria-hidden="true"></i>
+        </button>
+      </section>
+    </main>
+
+    <!-- 6. FOOTER -->
+    <footer class="lp-footer">
+      <span>Yayasan Islam Qudwatul Ummah Lebak &bull; Sistem Presensi &amp; Bisyaroh Terpadu</span>
+      <span>Copyright &copy; 2026 by BusDigit. All rights reserved.</span>
+    </footer>
+  </div>
+</div>
+
+<!-- VIEW 1: LOGIN -->
+<div id="viewLogin" class="hidden p-4 sm:p-6 flex flex-col justify-center min-h-screen relative">
+  <!-- Tombol Kembali ke Landing Page -->
+  <button type="button" id="btnLoginBackToLanding" onclick="backToLanding()" class="login-back-btn"
+    title="Kembali ke Halaman Beranda">
+    <i class="fa-solid fa-arrow-left text-brandRed"></i>
+    <span>Beranda</span>
+  </button>
+
+  <!-- Tombol Ganti Mode Gelap / Terang di Halaman Login -->
+  <button type="button" id="btnLoginThemeToggle" onclick="toggleAppTheme()" class="login-theme-btn"
+    title="Ganti Mode Gelap / Terang">
+    <i id="themeIconLogin" class="fa-solid fa-moon text-brandRed"></i>
+    <span id="themeLabelLogin" class="hidden sm:inline">Mode Gelap</span>
+  </button>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 items-center max-w-4xl mx-auto w-full">
+    <!-- Kolom Kiri: Form Login Modern Glassmorphic -->
+    <div class="flex flex-col justify-center">
+      <div class="text-center mb-5">
+        <!-- Logo Berputar 360 Derajat Terus Menerus dengan Ambient Glow Halo -->
+        <div id="appLogoContainer"
+          class="logo-360-container w-20 h-20 bg-gradient-to-tr from-red-600 to-red-800 rounded-3xl mx-auto flex items-center justify-center text-white text-3xl font-bold shadow-lg shadow-red-500/30 mb-4 overflow-hidden relative cursor-pointer"
+          title="HRIS Yayasan Islam Qudwatul Ummah">
+          <div id="appLogo360Inner" class="logo-360-element">
+            <img id="appLogoImg" src="" alt="Logo App" class="w-full h-full object-cover hidden rounded-3xl"
+              referrerpolicy="no-referrer">
+            <i id="appLogoIcon" class="fa-solid fa-mosque"></i>
+          </div>
+        </div>
+
+        <!-- Judul Welcome & Typing Dynamic Title -->
+        <h1
+          class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white inline-flex items-center justify-center min-h-[38px] tracking-tight drop-shadow-sm">
+          <span id="typingTitle">Welcome</span><span
+            class="inline-block w-[3px] h-6 bg-red-600 ml-1.5 animate-pulse rounded-full"></span>
+        </h1>
+        <p class="text-xs text-gray-600 dark:text-slate-200 mt-1 font-medium drop-shadow-xs">Sistem Presensi & Manajemen
+          Staf YIQUL</p>
+      </div>
+
+      <!-- Form Card Kontainer (Glassmorphism Frosted Ultra) -->
+      <div class="login-glass-card p-6 sm:p-8 rounded-3xl shadow-xl space-y-4 transition-all">
+
+        <!-- 1. Tombol Sign in with Google Resmi -->
+        <button type="button" id="btnGoogleSignIn" onclick="handleGoogleSignIn()" class="btn-google-login touch-scale"
+          title="Masuk Langsung Menggunakan Akun Google Pegawai">
+          <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24">
+            <path fill="#4285F4"
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+            <path fill="#34A853"
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+            <path fill="#FBBC05"
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+            <path fill="#EA4335"
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+          </svg>
+          <span class="btn-google-text">Sign in with Google</span>
+        </button>
+
+        <!-- 2. Divider Teks "atau" -->
+        <div class="auth-divider">
+          <span>atau masuk dengan NIP / Username</span>
+        </div>
+
+        <!-- 3. Form Input Username & Password -->
+        <form id="formLogin" onsubmit="event.preventDefault(); handleLogin();" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 dark:text-slate-300 mb-1">Username / NIP
+              Pegawai</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400 dark:text-slate-400"><i
+                  class="fa-solid fa-user text-xs"></i></span>
+              <input type="text" id="loginUsername" required autocomplete="username"
+                class="w-full pl-10 pr-4 py-3 bg-gray-50 dark:bg-[#1E293B] border border-gray-200 dark:border-slate-700 rounded-2xl text-xs sm:text-sm text-gray-900 dark:text-white focus:outline-none focus:border-red-600 focus:bg-white dark:focus:bg-[#24324A] transition"
+                placeholder="Masukkan username atau NIP">
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-semibold text-gray-600 dark:text-slate-300">Password</label>
+              <button type="button" onclick="openResetPasswordModal()"
+                class="text-[11px] font-semibold text-brandRed hover:underline focus:outline-none">Lupa
+                Password?</button>
+            </div>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400 dark:text-slate-400"><i
+                  class="fa-solid fa-lock text-xs"></i></span>
+              <input type="password" id="loginPassword" required autocomplete="current-password"
+                class="w-full pl-10 pr-11 py-3 bg-gray-50 dark:bg-[#1E293B] border border-gray-200 dark:border-slate-700 rounded-2xl text-xs sm:text-sm text-gray-900 dark:text-white focus:outline-none focus:border-red-600 focus:bg-white dark:focus:bg-[#24324A] transition"
+                placeholder="••••••••">
+              <button type="button" onclick="togglePasswordVisibility()"
+                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600 dark:hover:text-slate-200 focus:outline-none"
+                title="Tampilkan/Sembunyikan Password">
+                <i id="eyeIcon" class="fa-solid fa-eye text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tombol Masuk Utama -->
+          <button type="submit" id="btnLogin"
+            class="w-full py-3.5 bg-brandRed hover:bg-brandDarkRed text-white font-semibold rounded-2xl shadow-lg shadow-red-500/25 touch-scale text-sm flex justify-center items-center gap-2 transition active:scale-95 mt-2">
+            <span class="btn-text">Masuk Aplikasi</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </form>
+
+        <!-- 4. Quick Actions: Create Account & Reset Password -->
+        <div class="auth-bottom-links">
+          <button type="button" onclick="openRegisterModal()" class="auth-quick-link" title="Daftar Akun Pegawai Baru">
+            <i class="fa-solid fa-user-plus text-[10px] mr-1"></i>Create account
+          </button>
+          <button type="button" onclick="openResetPasswordModal()" class="auth-quick-link"
+            title="Buat / Reset Password">
+            <i class="fa-solid fa-key text-[10px] mr-1"></i>Reset password
+          </button>
+        </div>
+
+        <!-- 5. Footer Hak Cipta BusDigit 2026 -->
+        <div class="auth-footer-copy">
+          <p class="tracking-wide">Copyright &copy; 2026 by BusDigit. All rights reserved.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Kolom Kanan (Desktop & Layar Lebar) / Papan Bawah (Mobile): Papan Informasi & Promosi Penuh -->
+    <div id="promoBannerContainer"
+      class="promo-glass-card promo-card-glow flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-3xl overflow-hidden w-full h-auto min-h-[320px] max-h-[530px] relative group cursor-pointer transition-all duration-300 shadow-xl mt-6 sm:mt-0"
+      onclick="openPromoFullPreview()" title="Klik untuk melihat papan informasi ukuran penuh">
+
+      <!-- Frame Konten Gambar Promosi Proporsional (100% Utuh Bebas Terpotong) -->
+      <div
+        class="w-full flex-1 flex flex-col items-center justify-center relative overflow-hidden rounded-2xl bg-gradient-to-b from-red-50/30 via-white to-red-50/20 p-1">
+        <img id="promoBannerImg"
+          src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80"
+          alt="Papan Informasi & Promosi HRIS"
+          class="w-full h-auto max-h-[480px] object-contain rounded-2xl relative z-10 transition-all duration-300 group-hover:scale-[1.01] shadow-xs">
+
+        <!-- Badge Indikator Perbesar saat Hover -->
+        <div
+          class="absolute top-3 right-3 z-20 opacity-0 group-hover:opacity-100 transition-all duration-200 bg-black/65 backdrop-blur-md text-white text-[11px] font-medium px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow-md">
+          <i class="fa-solid fa-expand text-xs text-red-300"></i>
+          <span>Perbesar</span>
+        </div>
+      </div>
+
+      <!-- Carousel Dots Indicator (Aktif Otomatis Jika Terdapat > 1 Gambar Promosi) -->
+      <div id="promoDotsContainer" class="flex items-center justify-center gap-1.5 mt-2.5 z-20 hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW MAIN (HOME, PRESENSI, SLIP GAJI, PENGAJUAN, PROFIL) -->
+<div id="viewMain" class="hidden flex-1 flex flex-col">
+
+  <!-- Audio Player Hidden untuk Musik Latar -->
+  <audio id="bgAudio" preload="auto" class="hidden"></audio>
+
+  <div class="header-gradient text-white p-6 rounded-b-[36px] pt-8 shadow-md">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div
+          class="w-12 h-12 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center font-bold text-lg border border-white/20 overflow-hidden shadow-inner">
+          <img id="headerLogoImg" src="" alt="Logo" class="w-full h-full object-cover hidden"
+            referrerpolicy="no-referrer">
+          <span id="userAvatar">U</span>
+        </div>
+        <div>
+          <p class="text-xs text-red-100">Assalamu'alaikum Wr.Wb,</p>
+          <h2 id="userName" class="font-bold text-base leading-tight">User</h2>
+          <span id="userRoleBadge"
+            class="inline-block mt-0.5 text-[10px] px-2 py-0.5 bg-white/20 rounded-full font-medium">Karyawan</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <!-- Tombol Ganti Mode Gelap / Terang -->
+        <button id="btnThemeToggle" onclick="toggleAppTheme()"
+          class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-white hover:bg-white/20 touch-scale relative transition"
+          title="Ubah Mode Gelap / Terang">
+          <i id="themeIconHeader" class="fa-solid fa-moon text-sm"></i>
+        </button>
+        <!-- Tombol Kontrol Musik Latar -->
+        <button id="btnMusicToggle" onclick="toggleBgMusic()"
+          class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-white hover:bg-white/20 touch-scale relative"
+          title="Putar / Hentikan Musik Latar">
+          <i id="iconMusic" class="fa-solid fa-music text-sm"></i>
+          <span id="musicPulse"
+            class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 rounded-full animate-ping"></span>
+        </button>
+        <!-- Tombol Keluar / Logout -->
+        <button onclick="handleLogout()"
+          class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-white hover:bg-white/20 touch-scale"
+          title="Keluar">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Attendance Quick Card -->
+    <div
+      class="mt-6 bg-white text-gray-800 p-4 rounded-2xl shadow-xl border border-red-100 flex items-center justify-between">
+      <div>
+        <span class="text-[10px] font-bold text-gray-400 block uppercase tracking-wider">Status Absen Hari Ini</span>
+        <span id="txtTodayStatus" class="text-sm font-bold text-red-600">Belum Absen Masuk</span>
+        <p id="txtTodayTime" class="text-xs text-gray-500 mt-0.5 font-medium">- : -</p>
+      </div>
+      <button id="btnQuickAction" onclick="openAbsenModal()"
+        class="px-4 py-2.5 bg-brandRed text-white text-xs font-semibold rounded-xl shadow-md touch-scale flex items-center gap-1.5">
+        <i class="fa-solid fa-clock text-[11px]"></i>
+        <span class="btn-text">Absen Sekarang</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- TAB CONTENT CONTAINER DENGAN TRANSAKSI SMOOTH -->
+  <div class="p-4 sm:p-5 flex-1 space-y-5">
+
+    <!-- TAB 1: HOME (SUPER POWER MEGA PREMIUM ULTRA PRO MAX DASHBOARD) -->
+    <div id="tabHome" class="tab-pane active space-y-4">
+
+      <!-- 1. MEGA EXECUTIVE WELCOME BANNER (TOP HERO COMMAND CENTER) -->
+      <div
+        class="executive-banner-ultra text-white p-5 sm:p-7 rounded-3xl shadow-2xl border border-red-500/30 anim-fade-up relative">
+        <div class="relative z-10 space-y-4">
+          <!-- Top Status Bar Row -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3.5">
+            <div class="flex items-center gap-2">
+              <span class="radar-beacon w-3 h-3 rounded-full bg-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+              </span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-red-100/90 flex items-center gap-1.5">
+                <span>HRIS Live Engine</span>
+                <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span class="text-emerald-300 font-extrabold">Online 99.9%</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <!-- Admin Active Login Indicator Button (Hanya Muncul untuk Admin) -->
+              <button type="button" id="btnAdminActiveLogins" onclick="openActiveSessionsModal()"
+                class="hidden items-center gap-1.5 px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-300 rounded-full text-[10px] font-bold transition shadow-xs touch-scale"
+                title="Klik untuk memantau pegawai yang sedang login">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <i class="fa-solid fa-users-viewfinder text-[10px]"></i>
+                <span id="badgeActiveLoginsCount">1 Online</span>
+              </button>
+
+              <!-- Live Atomic Clock -->
+              <div
+                class="flex items-center gap-1.5 px-3 py-1 bg-black/25 backdrop-blur-md rounded-full border border-white/15 text-[11px] font-mono text-red-100 shadow-inner">
+                <i class="fa-regular fa-clock text-[10px] text-emerald-300"></i>
+                <span id="bannerLiveClock">--:--:-- WIB</span>
+              </div>
+              <!-- Quick Refresh Button with Spin Effect -->
+              <button type="button" onclick="refreshDashboardData(this)"
+                class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 active:scale-95 flex items-center justify-center text-white text-xs transition shadow-xs"
+                title="Segarkan Data Real-Time">
+                <i id="btnRefreshIcon" class="fa-solid fa-rotate text-[11px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Greeting & Role Badge Row -->
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-1.5">
+                <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <p class="text-xs text-red-100 font-semibold inline-flex items-center min-h-[22px] flex-wrap">
+                  <span id="bannerGreetingTime">Memuat Sapaan Sistem...</span><span class="typing-cursor"
+                    id="bannerTypingCaret"></span>
+                </p>
+              </div>
+              <h1
+                class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight flex items-center gap-1.5 min-h-[38px] flex-wrap">
+                <span id="bannerGreetingName" class="drop-shadow-sm">User</span><span id="nameTypingCaret"
+                  class="name-typing-cursor"></span>
+                <span class="inline-block wave-hand-anim cursor-default select-none" id="bannerWaveHand">👋</span>
+              </h1>
+              <p class="text-[11px] text-red-100/85 max-w-lg leading-relaxed pt-0.5">
+                Pusat kendali operasional eksekutif: monitoring kehadiran staf terpadu, analitik presensi real-time, dan
+                manajemen bisyaroh YIQUL.
+              </p>
+            </div>
+
+            <!-- Role Badge (Clean Gold, No Duplication) -->
+            <div class="flex-shrink-0 self-start sm:self-center">
+              <span id="bannerRoleTag"
+                class="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-3.5 py-1.5 badge-owner-gold rounded-2xl shadow-sm">
+                <i class="fa-solid fa-crown text-amber-300 text-xs"></i>
+                <span id="bannerRoleTagTxt">Owner / Admin Mode</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Micro Status Chips (Ultra-Modern Glass Tokens) -->
+          <div class="pt-2 grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div
+              class="bg-white/10 hover:bg-white/15 transition backdrop-blur-md rounded-2xl p-2.5 border border-white/15 flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center text-xs text-white shadow-xs">
+                <i class="fa-solid fa-shield-halved text-xs text-red-200"></i>
+              </div>
+              <div class="truncate">
+                <span class="text-[9px] text-red-200/90 block font-medium leading-tight">Keamanan Server</span>
+                <span class="text-xs font-bold text-white leading-tight">Enkripsi 256-Bit</span>
+              </div>
+            </div>
+            <div
+              class="bg-white/10 hover:bg-white/15 transition backdrop-blur-md rounded-2xl p-2.5 border border-white/15 flex items-center gap-2.5">
+              <div
+                class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center text-xs text-emerald-300 shadow-xs">
+                <i class="fa-solid fa-location-crosshairs text-xs"></i>
+              </div>
+              <div class="truncate">
+                <span class="text-[9px] text-red-200/90 block font-medium leading-tight">Geofence GPS</span>
+                <span class="text-xs font-bold text-emerald-300 leading-tight">Presisi 100m</span>
+              </div>
+            </div>
+            <div
+              class="hidden sm:flex bg-white/10 hover:bg-white/15 transition backdrop-blur-md rounded-2xl p-2.5 border border-white/15 items-center gap-2.5">
+              <div
+                class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center text-xs text-amber-300 shadow-xs">
+                <i class="fa-solid fa-bolt text-xs"></i>
+              </div>
+              <div class="truncate">
+                <span class="text-[9px] text-red-200/90 block font-medium leading-tight">Realtime Engine</span>
+                <span class="text-xs font-bold text-amber-200 leading-tight">0-Delay Cache</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. ANNUAL BISYAROH & TAKE HOME PAY CARDS (1 TAHUN PERIODE YTD - MASING-MASING PEGAWAI) -->
+      <div id="annualSalarySection" class="anim-fade-up anim-stagger-1 space-y-2">
+        <div class="section-heading-chip flex items-center justify-between px-2.5 py-1.5 rounded-2xl">
+          <div class="flex items-center gap-2">
+            <div
+              class="w-6 h-6 rounded-lg bg-red-500/20 text-red-500 flex items-center justify-center text-[11px] shadow-xs">
+              <i class="fa-solid fa-file-invoice-dollar"></i>
+            </div>
+            <h3
+              class="text-xs font-extrabold text-gray-800 dark:text-slate-100 uppercase tracking-wider flex items-center gap-1.5">
+              <span>Bisyaroh & Gaji Tahunan</span>
+              <span id="badgeAnnualYear"
+                class="text-[10px] px-2 py-0.5 rounded-full bg-red-100/80 dark:bg-red-500/20 text-brandRed dark:text-red-300 font-bold">2026</span>
+            </h3>
+          </div>
+          <!-- Toggle Sensor Privasi / Mata -->
+          <button type="button" onclick="toggleAnnualSalaryPrivacy()" id="btnToggleSalaryPrivacy"
+            class="px-2.5 py-1 rounded-xl bg-white/70 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-700 border border-gray-200/80 dark:border-white/10 text-gray-600 dark:text-slate-300 text-[11px] font-semibold flex items-center gap-1.5 transition shadow-xs touch-scale cursor-pointer"
+            title="Sembunyikan / Tampilkan Nominal Bisyaroh">
+            <i id="iconSalaryPrivacy" class="fa-solid fa-eye text-xs text-brandRed"></i>
+            <span id="lblSalaryPrivacy" class="text-[10px]">Sensor</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- KARTU 1: BISYAROH BRUTO (TOTAL PENDAPATAN KOTOR 1 TAHUN) -->
+          <div
+            class="annual-salary-card group relative p-4 rounded-3xl transition-all duration-300 cursor-pointer overflow-hidden border"
+            onclick="switchTab('SlipGaji')" title="Klik untuk melihat rincian slip gaji">
+            <div class="flex items-start justify-between">
+              <div
+                class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500/25 to-yellow-400/20 border border-amber-400/30 text-amber-500 flex items-center justify-center text-lg shadow-sm">
+                <i class="fa-solid fa-coins"></i>
+              </div>
+              <span
+                class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-600 dark:text-amber-300 flex items-center gap-1">
+                <i class="fa-solid fa-arrow-trend-up text-[9px]"></i>
+                <span id="lblAnnualBrutoPeriod">Bruto 1 Tahun</span>
+              </span>
+            </div>
+
+            <div class="mt-3">
+              <span class="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider block">Total
+                Bisyaroh Bruto</span>
+              <div class="mt-0.5 flex items-baseline gap-1">
+                <span id="txtAnnualBruto"
+                  class="text-xl sm:text-2xl font-black text-gray-900 dark:text-white tracking-tight salary-amount-display">
+                  Rp 0
+                </span>
+              </div>
+            </div>
+
+            <div
+              class="mt-2.5 pt-2 border-t border-gray-100/60 dark:border-white/10 flex items-center justify-between text-[10px] text-gray-500 dark:text-slate-400">
+              <span class="flex items-center gap-1">
+                <i class="fa-regular fa-calendar-check text-amber-500"></i>
+                <span id="txtAnnualSlipCount">0 Periode Terbit</span>
+              </span>
+              <span
+                class="font-medium text-brandRed dark:text-red-400 flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
+                Rincian <i class="fa-solid fa-chevron-right text-[8px]"></i>
+              </span>
+            </div>
+          </div>
+
+          <!-- KARTU 2: GAJI BERSIH (TAKE HOME PAY / NETTO 1 TAHUN) -->
+          <div
+            class="annual-salary-card group relative p-4 rounded-3xl transition-all duration-300 cursor-pointer overflow-hidden border"
+            onclick="switchTab('SlipGaji')" title="Klik untuk melihat rincian slip gaji">
+            <div class="flex items-start justify-between">
+              <div
+                class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500/25 to-teal-400/20 border border-emerald-400/30 text-emerald-500 flex items-center justify-center text-lg shadow-sm">
+                <i class="fa-solid fa-wallet"></i>
+              </div>
+              <span
+                class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-600 dark:text-emerald-300 flex items-center gap-1">
+                <i class="fa-solid fa-shield-halved text-[9px]"></i>
+                <span>Gaji Bersih (Netto)</span>
+              </span>
+            </div>
+
+            <div class="mt-3">
+              <span class="text-[10px] font-bold text-gray-500 dark:text-slate-400 uppercase tracking-wider block">Total
+                Bisyaroh Diterima</span>
+              <div class="mt-0.5 flex items-baseline gap-1">
+                <span id="txtAnnualNetto"
+                  class="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight salary-amount-display">
+                  Rp 0
+                </span>
+              </div>
+            </div>
+
+            <div
+              class="mt-2.5 pt-2 border-t border-gray-100/60 dark:border-white/10 flex items-center justify-between text-[10px] text-gray-500 dark:text-slate-400">
+              <span class="flex items-center gap-1">
+                <i class="fa-solid fa-scissors text-red-400"></i>
+                <span id="txtAnnualPotongan">Potongan: Rp 0</span>
+              </span>
+              <span
+                class="font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
+                Lihat Slip <i class="fa-solid fa-chevron-right text-[8px]"></i>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. EXECUTIVE KPI COMMAND DECK (KHUSUS MODE OWNER / ADMIN) -->
+      <div id="adminKpiDeck" class="hidden space-y-2 anim-fade-up anim-stagger-1">
+        <div class="section-heading-chip flex items-center justify-between px-2.5 py-1.5 rounded-2xl">
+          <div class="flex items-center gap-2">
+            <div
+              class="w-6 h-6 rounded-lg bg-red-500/20 text-red-500 flex items-center justify-center text-[11px] shadow-xs">
+              <i class="fa-solid fa-chart-pie"></i>
+            </div>
+            <h3
+              class="text-xs font-extrabold text-gray-800 dark:text-slate-100 uppercase tracking-wider flex items-center gap-1.5">
+              <span>Executive KPI Overview (Hari Ini)</span>
+            </h3>
+          </div>
+          <span
+            class="text-[10px] px-2 py-0.5 rounded-full bg-gray-100/80 dark:bg-slate-800/80 text-gray-600 dark:text-slate-300 font-semibold"
+            id="kpiTodayDateLabel">Update Real-Time</span>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- KPI 1: Kehadiran Staf -->
+          <div
+            class="bg-white p-3.5 rounded-3xl border border-gray-100 shadow-sm hover-lift flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Hadir Hari Ini</span>
+              <div class="w-7 h-7 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-user-check"></i>
+              </div>
+            </div>
+            <div class="mt-2">
+              <div class="flex items-baseline gap-1.5">
+                <span id="kpiHadirCount" class="text-xl sm:text-2xl font-black text-emerald-600">0</span>
+                <span class="text-xs text-gray-400 font-medium">/ <span id="kpiTotalStaff">0</span> Staf</span>
+              </div>
+              <div class="kpi-progress-track mt-2">
+                <div id="kpiHadirBar" class="kpi-progress-bar bg-gradient-to-r from-emerald-500 to-teal-500"
+                  style="width: 0%;"></div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] mt-1 text-gray-400">
+                <span>Rasio Kehadiran</span>
+                <span id="kpiHadirPctBadge" class="font-bold text-emerald-600">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 2: On-Time vs Terlambat -->
+          <div
+            class="bg-white p-3.5 rounded-3xl border border-gray-100 shadow-sm hover-lift flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Disiplin Waktu</span>
+              <div class="w-7 h-7 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-business-time"></i>
+              </div>
+            </div>
+            <div class="mt-2">
+              <div class="flex items-baseline gap-1.5">
+                <span id="kpiOnTimeCount" class="text-xl sm:text-2xl font-black text-gray-800">0</span>
+                <span class="text-xs font-semibold text-emerald-600">On-Time</span>
+              </div>
+              <div class="kpi-progress-track mt-2">
+                <div id="kpiOnTimeBar" class="kpi-progress-bar bg-gradient-to-r from-blue-500 to-indigo-500"
+                  style="width: 0%;"></div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] mt-1">
+                <span class="text-gray-400">Terlambat</span>
+                <span id="kpiLateBadge" class="font-bold text-amber-600"><span id="kpiLateCount">0</span> Pegawai</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 3: Cuti & Izin Aktif -->
+          <div
+            class="bg-white p-3.5 rounded-3xl border border-gray-100 shadow-sm hover-lift flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Cuti & Sakit</span>
+              <div class="w-7 h-7 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-umbrella-beach"></i>
+              </div>
+            </div>
+            <div class="mt-2">
+              <div class="flex items-baseline gap-1.5">
+                <span id="kpiLeaveCount" class="text-xl sm:text-2xl font-black text-amber-600">0</span>
+                <span class="text-xs font-semibold text-gray-500">Izin/Cuti</span>
+              </div>
+              <div class="mt-2 pt-1 border-t border-gray-50 flex items-center justify-between text-[10px]">
+                <span class="text-gray-400">Menunggu Approval:</span>
+                <span id="kpiPendingLeaveCount" class="font-bold text-brandRed">0 Permohonan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 4: Status Bisyaroh & Sync -->
+          <div
+            class="bg-white p-3.5 rounded-3xl border border-gray-100 shadow-sm hover-lift flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Payroll Bisyaroh</span>
+              <div class="w-7 h-7 rounded-xl bg-red-50 text-brandRed flex items-center justify-center text-xs">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+              </div>
+            </div>
+            <div class="mt-2">
+              <span id="kpiPeriodeAktif" class="text-lg sm:text-xl font-black text-brandRed block truncate">Maret
+                2026</span>
+              <div class="mt-2 pt-1 border-t border-gray-50 flex items-center justify-between text-[10px]">
+                <span class="text-gray-400">Status Data:</span>
+                <span class="font-bold text-emerald-600 flex items-center gap-1"><i
+                    class="fa-solid fa-circle-check text-[9px]"></i> Aktif</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. PERSONAL STAT CARDS (TAMPIL UNTUK USER KARYAWAN & QUICK STAT ADMIN) -->
+      <div id="userStatCards" class="grid grid-cols-3 gap-3 anim-fade-up anim-stagger-1">
+        <div
+          class="bg-white p-3.5 rounded-3xl text-center border border-gray-100 shadow-sm hover-lift flex flex-col justify-center items-center">
+          <div class="w-7 h-7 rounded-xl bg-red-50 text-brandRed flex items-center justify-center text-xs mb-1">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <span class="text-[10px] text-gray-400 block font-medium leading-tight">Rekap Absen Pribadi</span>
+          <span id="statTotalAbsen" class="text-base sm:text-lg font-bold text-gray-800 mt-0.5">0 Hari</span>
+        </div>
+        <div
+          class="bg-white p-3.5 rounded-3xl text-center border border-gray-100 shadow-sm hover-lift flex flex-col justify-center items-center">
+          <div class="w-7 h-7 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs mb-1">
+            <i class="fa-solid fa-plane-departure"></i>
+          </div>
+          <span class="text-[10px] text-gray-400 block font-medium leading-tight">Sisa Kuota Cuti</span>
+          <span id="statSisaCuti" class="text-base sm:text-lg font-bold text-emerald-600 mt-0.5">0 Hari</span>
+        </div>
+        <div
+          class="bg-white p-3.5 rounded-3xl text-center border border-gray-100 shadow-sm hover-lift flex flex-col justify-center items-center">
+          <div class="w-7 h-7 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center text-xs mb-1">
+            <i class="fa-solid fa-notes-medical"></i>
+          </div>
+          <span class="text-[10px] text-gray-400 block font-medium leading-tight">Izin / Sakit</span>
+          <span id="statCutiSakit" class="text-base sm:text-lg font-bold text-amber-500 mt-0.5">0 Hari</span>
+        </div>
+      </div>
+
+      <!-- 4. LIVE STAFF AVAILABILITY RADAR (MONITORING STAF UNTUK OWNER / ADMIN) -->
+      <div id="adminEmployeeSection"
+        class="bg-white p-4 sm:p-5 rounded-3xl border border-gray-100 shadow-sm space-y-3.5 hidden anim-fade-up anim-stagger-2">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-100 pb-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <div
+                class="w-7 h-7 rounded-xl bg-red-50 text-brandRed flex items-center justify-center text-xs font-bold">
+                <i class="fa-solid fa-users-viewfinder"></i>
+              </div>
+              <h3 class="text-xs font-extrabold text-gray-800 uppercase tracking-wider">Radar Ketersediaan Staf</h3>
+            </div>
+            <p class="text-[10px] text-gray-400 mt-0.5">Pantau status kehadiran dan hubungi staf secara langsung</p>
+          </div>
+
+          <!-- Filter Tab Pills -->
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" onclick="setEmployeeFilterTab('all', this)" id="empTabAll"
+              class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition bg-brandRed text-white shadow-xs">
+              Semua (<span id="cntEmpAll">0</span>)
+            </button>
+            <button type="button" onclick="setEmployeeFilterTab('hadir', this)" id="empTabHadir"
+              class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-slate-800 dark:text-slate-300 dark:border-white/10 dark:hover:bg-slate-700">
+              Hadir (<span id="cntEmpHadir">0</span>)
+            </button>
+            <button type="button" onclick="setEmployeeFilterTab('belum', this)" id="empTabBelum"
+              class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-slate-800 dark:text-slate-300 dark:border-white/10 dark:hover:bg-slate-700">
+              Belum (<span id="cntEmpBelum">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Input with Clear Button -->
+        <div class="relative">
+          <span
+            class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400 dark:text-slate-400 text-xs">
+            <i id="iconSearchEmployee" class="fa-solid fa-magnifying-glass transition-transform"></i>
+          </span>
+          <input type="text" id="searchEmployeeInput" oninput="debouncedFilterEmployees()"
+            placeholder="Cari nama, NIP, atau departemen..."
+            class="w-full pl-9 pr-8 py-2.5 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-white/10 rounded-2xl text-xs text-gray-800 dark:text-white focus:outline-none focus:border-brandRed focus:bg-white dark:focus:bg-slate-700 shadow-xs transition">
+          <button type="button" onclick="clearEmployeeSearch()"
+            class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 dark:text-slate-400 hover:text-gray-600 dark:hover:text-white text-xs"
+            title="Bersihkan Pencarian">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Employee List Cards Container -->
+        <div id="employeeListContainer" class="space-y-2 max-h-72 overflow-y-auto hide-scrollbar">
+          <p class="text-xs text-gray-400 text-center py-4"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Memuat data
+            staf...</p>
+        </div>
+      </div>
+
+      <!-- 5. REKAP HARIAN PEKAN INI (WEEKLY ATTENDANCE PULSE) -->
+      <div
+        class="bg-white p-4 sm:p-5 rounded-3xl border border-gray-100 shadow-sm space-y-3 anim-fade-up anim-stagger-3">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-2.5">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-xl bg-red-50 text-brandRed flex items-center justify-center text-xs font-bold">
+              <i class="fa-solid fa-chart-simple"></i>
+            </div>
+            <div>
+              <h3 class="text-xs font-extrabold text-gray-800 uppercase tracking-wider">Rekap Harian Pekan Ini</h3>
+              <p class="text-[10px] text-gray-400">Ringkasan Presensi (Senin - Minggu)</p>
+            </div>
+          </div>
+          <span
+            class="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Live Status</span>
+          </span>
+        </div>
+
+        <div id="weeklyRecapContainer" class="space-y-2 max-h-80 overflow-y-auto hide-scrollbar">
+          <p class="text-xs text-gray-400 text-center py-4"><i class="fa-solid fa-spinner fa-spin mr-1"></i> Memuat
+            rekap harian pekan ini...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: PRESENSI -->
+    <div id="tabPresensi" class="tab-pane space-y-4">
+      <!-- Contextual Sub-Banner Kehadiran -->
+      <div
+        class="bg-white p-4 rounded-3xl border border-gray-100 shadow-sm flex items-center justify-between anim-fade-up">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-2xl bg-red-50 text-brandRed flex items-center justify-center text-base shadow-xs">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold text-gray-800 uppercase tracking-wider">Riwayat Kehadiran</h3>
+            <p class="text-[10px] text-gray-400">Log verifikasi presensi masuk & pulang</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openReportModal()"
+            class="px-2.5 py-1.5 bg-red-50 text-brandRed hover:bg-brandRed hover:text-white rounded-xl text-[11px] font-semibold transition flex items-center gap-1.5 touch-scale">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>PDF</span>
+          </button>
+          <button onclick="exportAttendanceExcel()"
+            class="px-2.5 py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white rounded-xl text-[11px] font-semibold transition flex items-center gap-1.5 touch-scale">
+            <i class="fa-solid fa-file-excel"></i>
+            <span>Excel</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="attendanceHistoryContainer" class="space-y-3 anim-fade-up anim-stagger-1">
+        <p class="text-xs text-gray-400 text-center py-4">Belum ada data presensi.</p>
+      </div>
+    </div>
+
+    <!-- TAB 3: SLIP GAJI -->
+    <div id="tabSlipGaji" class="tab-pane space-y-4">
+      <!-- Contextual Sub-Banner Slip Gaji -->
+      <div
+        class="bg-white p-4 rounded-3xl border border-gray-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 anim-fade-up">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-2xl bg-red-50 text-brandRed flex items-center justify-center text-base shadow-xs">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold text-gray-800 uppercase tracking-wider">Bisyaroh & Slip Gaji</h3>
+            <p class="text-[10px] text-gray-400">Arsip rincian pendapatan & potongan</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Search Pegawai & Tombol Reset (Khusus Admin) -->
+          <div id="searchSlipEmployeeContainer" class="hidden items-center gap-1.5">
+            <div class="relative">
+              <span
+                class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-gray-400 dark:text-slate-400 text-[11px]">
+                <i id="iconSearchSlip" class="fa-solid fa-magnifying-glass transition-transform"></i>
+              </span>
+              <input type="text" id="searchSlipEmployee" oninput="debouncedFilterPaySlips()"
+                placeholder="Cari pegawai / bulan..."
+                class="pl-7 pr-7 py-1.5 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-white/10 rounded-xl text-xs text-gray-700 dark:text-white shadow-xs focus:outline-none focus:border-brandRed max-w-[130px] sm:max-w-[160px] transition">
+              <button type="button" id="btnClearSlipSearch" onclick="clearSlipSearch()"
+                class="absolute inset-y-0 right-0 pr-2 flex items-center text-gray-400 hover:text-gray-600 dark:hover:text-white text-xs hidden"
+                title="Hapus pencarian">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <!-- Tombol Reset Samping Pencarian Pegawai -->
+            <button type="button" id="btnResetSlipSearch" onclick="resetSlipSearch(this)"
+              class="px-2.5 py-1.5 bg-gray-100 hover:bg-gray-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-600 dark:text-slate-300 border border-gray-200 dark:border-white/10 rounded-xl text-xs font-semibold transition touch-scale flex items-center gap-1 shadow-xs"
+              title="Reset Pencarian Pegawai & Filter">
+              <i id="iconResetSlipSearch" class="fa-solid fa-rotate-left text-[11px]"></i>
+              <span class="text-[11px]">Reset</span>
+            </button>
+          </div>
+          <!-- Filter Periode Bulan -->
+          <select id="filterSlipMonth" onchange="debouncedFilterPaySlips()"
+            class="p-1.5 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-white/10 rounded-xl text-xs text-gray-700 dark:text-white shadow-xs focus:outline-none focus:border-brandRed">
+            <option value="ALL">Semua Periode</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="payslipListContainer" class="space-y-3 anim-fade-up anim-stagger-1">
+        <p class="text-xs text-gray-400 text-center py-4">Memuat data slip gaji...</p>
+      </div>
+    </div>
+
+    <!-- TAB 4: PENGAJUAN -->
+    <div id="tabPengajuan" class="tab-pane space-y-4">
+      <!-- Contextual Sub-Banner Pengajuan -->
+      <div
+        class="bg-white p-4 rounded-3xl border border-gray-100 shadow-sm flex items-center justify-between anim-fade-up">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-2xl bg-red-50 text-brandRed flex items-center justify-center text-base shadow-xs">
+            <i class="fa-solid fa-paper-plane"></i>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold text-gray-800 uppercase tracking-wider">Perizinan & Cuti</h3>
+            <p class="text-[10px] text-gray-400">Status persetujuan & pengajuan permohonan</p>
+          </div>
+        </div>
+        <button type="button" id="btnOpenLeaveModal" onclick="openLeaveModal()"
+          class="px-3.5 py-2 bg-brandRed text-white text-xs font-semibold rounded-xl shadow-md touch-scale flex items-center gap-1.5 cursor-pointer hover:bg-brandDarkRed transition">
+          <i class="fa-solid fa-plus text-[10px] pointer-events-none"></i>
+          <span class="pointer-events-none">Buat Izin / Cuti</span>
+        </button>
+      </div>
+
+      <div id="leaveRequestsContainer" class="space-y-3 anim-fade-up anim-stagger-1">
+        <p class="text-xs text-gray-400 text-center py-4">Memuat data pengajuan...</p>
+      </div>
+    </div>
+
+    <!-- TAB 5: PROFIL & SETTING -->
+    <div id="tabProfil" class="tab-pane space-y-4">
+      <!-- Card Informasi Profil Pegawai -->
+      <div class="bg-white p-5 rounded-3xl border border-gray-100 space-y-4 shadow-sm anim-fade-up">
+        <div class="flex items-center gap-3 border-b border-gray-100 pb-3">
+          <div
+            class="w-12 h-12 bg-red-100 text-brandRed rounded-2xl flex items-center justify-center font-bold text-lg border border-red-200">
+            <span id="profileAvatar">U</span>
+          </div>
+          <div>
+            <h3 id="profileFullName" class="font-bold text-sm text-gray-800">-</h3>
+            <p id="profilePosition" class="text-xs text-gray-500">-</p>
+            <span id="profileRoleBadge"
+              class="inline-block mt-1 text-[10px] px-2 py-0.5 bg-red-50 text-brandRed rounded-full font-semibold border border-red-100">Karyawan</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+          <div class="p-2.5 bg-gray-50 rounded-xl">
+            <span class="text-[10px] text-gray-400 block font-medium">NIP / ID Pegawai</span>
+            <span id="profileEmpId" class="font-semibold text-gray-700 block mt-0.5">-</span>
+          </div>
+          <div class="p-2.5 bg-gray-50 rounded-xl">
+            <span class="text-[10px] text-gray-400 block font-medium">Status Akun</span>
+            <span id="profileAccountStatus" class="font-semibold text-emerald-600 block mt-0.5">Aktif</span>
+          </div>
+        </div>
+
+        <!-- Tombol Ubah Password Akun -->
+        <button onclick="openChangePasswordModal()"
+          class="w-full py-2.5 bg-red-50 text-brandRed font-semibold rounded-xl text-xs hover:bg-brandRed hover:text-white transition flex items-center justify-center gap-2 border border-red-100 shadow-xs touch-scale">
+          <i class="fa-solid fa-key text-xs"></i>
+          <span>Ubah Password Akun</span>
+        </button>
+      </div>
+
+      <!-- Card Pengaturan Tema Tampilan (Mode Gelap & Terang) -->
+      <div class="bg-white p-5 rounded-3xl border border-gray-100 space-y-4 shadow-sm anim-fade-up">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div id="themeSettingIconWrap"
+              class="w-10 h-10 rounded-2xl bg-red-50 text-brandRed flex items-center justify-center text-base transition">
+              <i id="themeSettingIcon" class="fa-solid fa-moon"></i>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold text-gray-800">Mode Gelap (Dark Mode)</h4>
+              <p id="themeSettingDesc" class="text-[11px] text-gray-400 mt-0.5">Tampilan gelap nyaman di mata & hemat
+                daya</p>
+            </div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="themeSwitchCheckbox" onchange="toggleAppTheme()" class="sr-only peer">
+            <div
+              class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brandRed">
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 rounded-3xl border border-gray-100 space-y-4 shadow-sm anim-fade-up anim-stagger-1">
+        <h3 class="text-sm font-bold text-gray-800">Pengaturan & Informasi Sistem</h3>
+        <div id="adminSettingsPanel" class="space-y-3 pt-1">
+          <!-- Card Menu Eksklusif: Monitoring Sesi Login Pegawai (Live Online Staf) -->
+          <div onclick="openActiveSessionsModal()"
+            class="p-3.5 bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-transparent dark:from-emerald-950/40 dark:via-slate-800 dark:to-transparent rounded-2xl border border-emerald-500/30 dark:border-emerald-500/30 flex items-center justify-between cursor-pointer hover:border-emerald-500/60 transition shadow-xs group touch-scale">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg border border-emerald-500/30 shadow-xs group-hover:scale-105 transition">
+                <i class="fa-solid fa-user-shield"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-gray-800 dark:text-white">Monitoring Sesi Login Pegawai</span>
+                  <span id="settingOnlineBadge"
+                    class="text-[9px] px-2 py-0.5 rounded-full font-bold bg-emerald-500 text-white shadow-xs">0
+                    Online</span>
+                </div>
+                <p class="text-[10px] text-gray-500 dark:text-slate-400 mt-0.5">Pantau akun staf yang sedang online &
+                  riwayat aktivitas masuk</p>
+              </div>
+            </div>
+            <div
+              class="w-8 h-8 rounded-xl bg-white/80 dark:bg-slate-700 text-gray-400 dark:text-slate-300 flex items-center justify-center text-xs group-hover:text-emerald-600 dark:group-hover:text-emerald-400 group-hover:translate-x-0.5 transition shadow-xs">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </div>
+
+          <!-- Switch Toggle Status Radius Geofencing -->
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded-2xl border border-gray-100">
+            <div>
+              <span class="text-xs font-bold text-gray-800 block">Status Radius Geofencing</span>
+              <span class="text-[10px] text-gray-400 block">Aktifkan pembatasan jarak presensi</span>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="setRadiusAktif" class="sr-only peer" checked>
+              <div
+                class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brandRed">
+              </div>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-xs text-gray-500 block font-medium">Jam Masuk Kantor</label>
+              <input type="time" id="setJamMasuk"
+                class="w-full mt-1 p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-brandRed">
+            </div>
+            <div>
+              <label class="text-xs text-gray-500 block font-medium">Jam Keluar Kantor</label>
+              <input type="time" id="setJamKeluar"
+                class="w-full mt-1 p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-brandRed">
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-xs text-gray-500 font-medium">Jarak Radius Maksimal (Meter)</label>
+              <span id="lblRadiusVal" class="text-xs font-bold text-brandRed">100 m</span>
+            </div>
+            <input type="range" id="setRadius" min="10" max="1000" step="10" value="100"
+              oninput="updateMapRadiusCircle(this.value)" class="w-full accent-brandRed">
+          </div>
+
+          <!-- Interactive Leaflet Map for Location Pinning -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-xs text-gray-600 font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-location-dot text-brandRed"></i>
+                <span>Lokasi Kantor (Geser Pin Red Marker)</span>
+              </label>
+              <button type="button" onclick="useCurrentGpsForOffice()"
+                class="text-[10px] text-brandRed hover:underline font-medium">
+                <i class="fa-solid fa-crosshairs mr-1"></i>Gunakan GPS Saat Ini
+              </button>
+            </div>
+            <div id="adminMap" class="w-full h-48 rounded-2xl border border-gray-200 shadow-inner z-0"></div>
+          </div>
+
+          <!-- Info Alamat & Koordinat MAP -->
+          <div class="p-3 bg-gray-50 rounded-2xl border border-gray-100 space-y-1.5 text-xs">
+            <div class="flex justify-between text-[10px] text-gray-400">
+              <span>Koordinat Lokasi:</span>
+              <span id="txtOfficeCoords" class="font-mono font-semibold text-gray-700">-6.200000, 106.816666</span>
+            </div>
+            <div>
+              <label class="text-[10px] text-gray-400 block mb-0.5 font-medium">Alamat Kantor (Otomatis/Manual):</label>
+              <textarea id="setOfficeAddress" rows="2" oninput="debouncedSearchAddress(this.value)"
+                class="w-full p-2 bg-white border border-gray-200 rounded-xl text-xs text-gray-700 focus:outline-none focus:border-brandRed"
+                placeholder="Ketik alamat atau geser pin map..."></textarea>
+            </div>
+          </div>
+
+          <button id="btnSaveAdminSettings" onclick="saveAdminSettings()"
+            class="w-full py-3 bg-brandRed text-white font-medium rounded-2xl text-xs shadow-md touch-scale flex items-center justify-center gap-2">
+            <i class="fa-solid fa-floppy-disk text-xs"></i>
+            <span class="btn-text">Simpan Pengaturan</span>
+          </button>
+
+          <!-- CARD FIREBASE DATABASE HYBRID ENGINE -->
+          <div
+            class="mt-4 p-4 bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-transparent dark:from-amber-950/40 dark:via-slate-800 dark:to-transparent rounded-2xl border border-amber-500/30 dark:border-amber-500/30 space-y-3 shadow-xs">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div
+                  class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-500 flex items-center justify-center text-base border border-amber-500/30">
+                  <i class="fa-solid fa-fire-flame-curved"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-gray-900 dark:text-white flex items-center gap-1.5">
+                    Firebase Cloud Database
+                  </h4>
+                  <p class="text-[10px] text-gray-500 dark:text-slate-400">Migrasi & Sinkronisasi Sheets &harr; Firebase
+                  </p>
+                </div>
+              </div>
+              <span id="badgeActiveDbDriver"
+                class="text-[10px] px-2.5 py-1 rounded-full font-bold bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                Memuat...
+              </span>
+            </div>
+
+            <div
+              class="p-2.5 bg-white/70 dark:bg-slate-800/80 rounded-xl border border-amber-500/20 space-y-1.5 text-[11px]">
+              <div class="flex justify-between items-center text-gray-600 dark:text-slate-300">
+                <span class="flex items-center gap-1 text-[10px] text-gray-400"><i
+                    class="fa-solid fa-cube text-amber-500"></i> Project ID:</span>
+                <span class="font-mono font-semibold text-gray-900 dark:text-white">hris-yiqul</span>
+              </div>
+              <div class="flex justify-between items-center text-gray-600 dark:text-slate-300">
+                <span class="flex items-center gap-1 text-[10px] text-gray-400"><i
+                    class="fa-solid fa-key text-amber-500"></i> Metode:</span>
+                <span class="font-semibold text-emerald-600 dark:text-emerald-400">REST Fetching via API Key</span>
+              </div>
+            </div>
+
+            <!-- Tombol Utama: Suntikkan / Migrasi Database -->
+            <button type="button" id="btnTriggerMigration" onclick="openFirebaseMigrationModal()"
+              class="w-full py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold rounded-xl text-xs shadow-md shadow-orange-500/20 touch-scale flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer">
+              <i class="fa-solid fa-cloud-arrow-up text-sm"></i>
+              <span>Suntikkan Data Sheets ke Firebase</span>
+            </button>
+
+            <!-- Driver Switcher & Uji Koneksi -->
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="checkFirebaseConnectionStatus()"
+                class="py-2.5 px-3 bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 border border-gray-200 dark:border-white/10 rounded-xl text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
+                <i class="fa-solid fa-bolt text-amber-500"></i>
+                <span>Uji Koneksi</span>
+              </button>
+              <button type="button" onclick="promptChangeDatabaseDriver()"
+                class="py-2.5 px-3 bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 border border-gray-200 dark:border-white/10 rounded-xl text-[11px] font-semibold flex items-center justify-center gap-1.5 transition">
+                <i class="fa-solid fa-arrows-split-up-and-left text-blue-500"></i>
+                <span>Ganti Driver DB</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR (PERMANENTLY LOCKED & SMOOTH) -->
+  <div
+    class="bottom-nav border-t border-gray-100 px-2 sm:px-4 flex justify-between items-center rounded-t-3xl shadow-xl">
+    <button onclick="switchTab('Home')" id="navHome" class="nav-btn active-tab text-brandRed">
+      <div class="nav-icon-wrapper">
+        <i class="fa-solid fa-house"></i>
+      </div>
+      <span>Home</span>
+    </button>
+    <button onclick="switchTab('Presensi')" id="navPresensi" class="nav-btn text-gray-400">
+      <div class="nav-icon-wrapper">
+        <i class="fa-solid fa-calendar-check"></i>
+      </div>
+      <span>Kehadiran</span>
+    </button>
+    <button onclick="switchTab('SlipGaji')" id="navSlipGaji" class="nav-btn text-gray-400">
+      <div class="nav-icon-wrapper">
+        <i class="fa-solid fa-file-invoice-dollar"></i>
+      </div>
+      <span>Slip Gaji</span>
+    </button>
+    <button onclick="switchTab('Pengajuan')" id="navPengajuan" class="nav-btn text-gray-400">
+      <div class="nav-icon-wrapper">
+        <i class="fa-solid fa-paper-plane"></i>
+      </div>
+      <span>Pengajuan</span>
+    </button>
+    <button onclick="switchTab('Profil')" id="navProfil" class="nav-btn text-gray-400">
+      <div class="nav-icon-wrapper">
+        <i class="fa-solid fa-sliders"></i>
+      </div>
+      <span>Setting</span>
+    </button>
+  </div>
+
+</div>

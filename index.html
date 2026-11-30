@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>HRIS Mobile - Busdigit</title>
+
+  <meta name="theme-color" content="#C62828">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- DNS Prefetch & Preconnect CDN untuk Akselerasi Kecepatan Loading Web App -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="dns-prefetch" href="https://unpkg.com">
+  <!-- Script Deteksi Awal Tema Gelap / Terang (Cegah White Flash / FOUC) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('yiqul_theme');
+        if (t !== 'light') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <!-- Inklusi Styling CSS & Font tokens -->
+  <?!= include('css'); ?>
+</head>
+
+<body class="is-landing-mode text-gray-800 antialiased selection:bg-red-500 selection:text-white">
+
+  <!-- FULLSCREEN MULTIFUNCTIONAL BACKGROUND (IMAGE & VIDEO FULLSCREEN - LOGIN & DASHBOARD) -->
+  <div id="loginBgWrapper"
+    class="login-bg-wrapper app-bg-wrapper fixed inset-0 w-full h-full pointer-events-none overflow-hidden z-0 transition-opacity duration-700">
+    <!-- 1. Foto / Gambar Background Layer -->
+    <div id="loginBgImage"
+      class="login-bg-image app-bg-image absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat transition-all duration-1000 ease-out">
+    </div>
+    <!-- 2. Video Background HTML5 Layer (Muted, Autoplay, Loop) -->
+    <video id="loginBgVideo"
+      class="app-bg-video absolute inset-0 w-full h-full object-cover hidden transition-opacity duration-1000" autoplay
+      loop muted playsinline disablepictureinpicture></video>
+    <!-- 3. Adaptive Dynamic Overlay (Mode Login & Mode Dashboard) -->
+    <div id="loginBgOverlay"
+      class="login-bg-overlay app-bg-overlay absolute inset-0 transition-all duration-700 mode-login"></div>
+  </div>
+
+  <!-- CANVAS ANIMASI PARTIKEL MELAYANG (LOVE, UANG, BUKU) ULTRA-SMOOTH -->
+  <canvas id="floatingParticlesCanvas" aria-hidden="true"></canvas>
+
+  <!-- TOMBOL SAKELAR (TOGGLE) KONTROL EFEK MELAYANG -->
+  <button id="btnToggleFloatingParticles" class="floating-particles-toggle" onclick="toggleFloatingParticles()"
+    title="Nyalakan / Matikan Efek Melayang" aria-label="Toggle Efek Melayang">
+    <span class="toggle-icon-wrap">
+      <i id="iconToggleParticles" class="fa-solid fa-wand-magic-sparkles"></i>
+    </span>
+    <span class="toggle-label" id="lblToggleParticles">Efek: On</span>
+  </button>
+
+  <!-- TOP SLIM PROGRESS BAR (PROGRESS BAR DI ATAS APLIKASI DI BAWAH ADDRESS BAR) -->
+  <div id="topProgressBarContainer">
+    <div id="topProgressBar"></div>
+  </div>
+
+  <!-- Container App Utama (Adaptif Desktop & Mobile) -->
+  <div id="app"
+    class="max-w-md md:max-w-3xl lg:max-w-4xl mx-auto relative z-10 min-h-screen flex flex-col justify-between">
+    <!-- Inklusi Tampilan Halaman (Views) -->
+    <?!= include('views'); ?>
+  </div>
+
+  <!-- Inklusi Dialog Modal & Center Loader -->
+  <?!= include('modals'); ?>
+
+  <!-- Inklusi JavaScript Controller & State Management -->
+  <?!= include('js'); ?>
+
+</body>
+
+</html>

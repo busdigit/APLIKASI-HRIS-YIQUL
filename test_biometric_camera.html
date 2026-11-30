@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Preview Kamera Presensi Biometrik - HRIS YIQUL</title>
+
+    <!-- Tailwind CSS & FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #0b0f19;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        /* Biometric Camera Modal Styles */
+        .biometric-camera-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 999999 !important;
+            background: rgba(3, 7, 18, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .biometric-phone-frame {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            max-height: 890px;
+            background: #030712;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 50px rgba(56, 189, 248, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 640px) {
+            .biometric-phone-frame {
+                height: 94vh;
+                border-radius: 46px;
+                border: 3.5px solid rgba(255, 255, 255, 0.12);
+            }
+        }
+
+        .camera-viewfinder-wrap {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+            background: #090d16;
+        }
+
+        /* Pratinjau Foto Selfie Diam */
+        .camera-still-preview {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 3;
+            transform: scaleX(-1);
+            transition: opacity 0.3s ease;
+        }
+
+        /* Background Grid Radar Biometrik (Mencegah Layar Hitam Mati Saat Kamera Belum Aktif) */
+        .viewfinder-radar-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 40%, #0f1d32 0%, #050b16 70%, #02050c 100%);
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .viewfinder-radar-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+            background-position: center center;
+        }
+
+        .viewfinder-radar-sweep {
+            position: absolute;
+            top: 42%;
+            left: 50%;
+            width: 260px;
+            height: 260px;
+            margin-top: -130px;
+            margin-left: -130px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(56, 189, 248, 0.25);
+            background: conic-gradient(from 0deg at 50% 50%, rgba(56, 189, 248, 0) 0deg, rgba(56, 189, 248, 0.18) 360deg);
+            animation: radarRotate 4s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes radarRotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        #cameraVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+            transition: filter 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        #cameraVideo.rear-facing {
+            transform: scaleX(1);
+        }
+
+        .viewfinder-vignette {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 4;
+            background: linear-gradient(180deg, rgba(3, 7, 18, 0.72) 0%, rgba(3, 7, 18, 0) 18%, rgba(3, 7, 18, 0) 65%, rgba(3, 7, 18, 0.88) 100%);
+        }
+
+        .camera-top-bar {
+            position: relative;
+            z-index: 10;
+            padding: 16px 20px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .btn-camera-glass-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-camera-glass-circle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .clock-mode-pill-container {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 4px;
+            border-radius: 9999px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .clock-mode-btn {
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #94a3b8;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .clock-mode-btn.active-in {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.45);
+        }
+
+        .clock-mode-btn.active-out {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(239, 68, 68, 0.45);
+        }
+
+        .face-biometric-hud {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            margin: -10px 0;
+            pointer-events: none;
+        }
+
+        .face-silhouette-svg-wrap {
+            width: 250px;
+            height: 310px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .face-contour-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.65)) drop-shadow(0 0 22px rgba(56, 189, 248, 0.35));
+            animation: faceGuidePulse 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes faceGuidePulse {
+            0% { transform: scale(0.99); opacity: 0.88; }
+            100% { transform: scale(1.02); opacity: 1; }
+        }
+
+        .biometric-circular-progress {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .progress-ring-box {
+            position: relative;
+            width: 68px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-ring-svg {
+            transform: rotate(-90deg);
+            width: 68px;
+            height: 68px;
+        }
+
+        .progress-ring-circle-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.15);
+            stroke-width: 3.5;
+        }
+
+        .progress-ring-circle-val {
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 3.8;
+            stroke-linecap: round;
+            stroke-dasharray: 188;
+            stroke-dashoffset: 37;
+            transition: stroke-dashoffset 0.6s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.3s ease;
+            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+        }
+
+        .progress-ring-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        .face-instruction-text {
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+            text-align: center;
+            max-width: 280px;
+        }
+
+        .gps-live-badge {
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 9999px;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 10px;
+            color: #e2e8f0;
+        }
+
+        .camera-bottom-dock-wrap {
+            position: relative;
+            z-index: 10;
+            padding: 10px 20px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .biometric-cyan-dock {
+            width: 100%;
+            max-width: 340px;
+            height: 60px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            box-shadow: 0 12px 30px rgba(14, 165, 233, 0.45), 0 2px 10px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 10px;
+        }
+
+        .dock-action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            opacity: 0.9;
+        }
+
+        .dock-action-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.08);
+            opacity: 1;
+        }
+
+        .dock-shutter-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 18px;
+            background: #ffffff;
+            color: #0284c7;
+            font-size: 20px;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25), 0 0 18px rgba(255, 255, 255, 0.6);
+            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .dock-shutter-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 25px rgba(255, 255, 255, 0.85);
+        }
+
+        .camera-shutter-flash {
+            position: absolute;
+            inset: 0;
+            background: #ffffff;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+            transition: opacity 0.08s ease-out;
+        }
+
+        .camera-shutter-flash.do-flash {
+            opacity: 0.95;
+            transition: none;
+        }
+
+        .selfie-confirm-card {
+            position: absolute;
+            inset: 0;
+            z-index: 50;
+            background: rgba(3, 7, 18, 0.96);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s ease;
+        }
+
+        .selfie-confirm-card.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .preview-image-box {
+            width: 100%;
+            max-height: 52vh;
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+            background: #000000;
+        }
+
+        .preview-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .kb-size-pill {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(16, 185, 129, 0.9);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Overlay Panduan Aktivasi Kamera (Tap-to-Activate Gesture & Native Camera Trigger di HP) */
+        .btn-activate-camera-prompt {
+            position: absolute;
+            top: 42%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 35;
+            background: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(56, 189, 248, 0.7);
+            color: #ffffff;
+            padding: 14px 22px;
+            border-radius: 28px;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85), 0 0 30px rgba(56, 189, 248, 0.4);
+            cursor: pointer;
+            text-align: center;
+            animation: pulsePrompt 2s infinite ease-in-out;
+            pointer-events: auto !important;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-activate-camera-prompt:active {
+            transform: translate(-50%, -50%) scale(0.94);
+            border-color: #38bdf8;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 40px rgba(56, 189, 248, 0.6);
+        }
+
+        @keyframes pulsePrompt {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 18px rgba(56, 189, 248, 0.3);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.04);
+                box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85), 0 0 32px rgba(56, 189, 248, 0.55);
+            }
+        }
+
+        .btn-activate-camera-prompt .prompt-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 18px;
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.6);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="text-center space-y-4">
+        <h1 class="text-2xl font-bold text-white">Preview Kamera Presensi Biometrik HRIS YIQUL</h1>
+        <p class="text-sm text-gray-400">Cloning Desain Image 2 + Kompresi KB + Clock In/Out</p>
+        <button onclick="openModal('modalAbsen'); startCameraStream('user');"
+            class="px-6 py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-2xl shadow-lg transition active:scale-95 flex items-center gap-2 mx-auto">
+            <i class="fa-solid fa-camera"></i> Buka Kamera Presensi
+        </button>
+    </div>
+
+    <!-- MODAL ABSENSI KAMERA BIOMETRIK ULTRA MODERN (UI/UX CLONING IMAGE 2) -->
+    <div id="modalAbsen" class="biometric-camera-modal" style="display: flex;">
+        <div class="biometric-phone-frame">
+
+            <div id="cameraFlash" class="camera-shutter-flash"></div>
+            <canvas id="compressionCanvas" class="hidden"></canvas>
+
+            <div class="camera-viewfinder-wrap">
+                <!-- Background Radar Biometrik -->
+                <div id="viewfinderRadar" class="viewfinder-radar-bg">
+                    <div class="viewfinder-radar-grid"></div>
+                    <div class="viewfinder-radar-sweep"></div>
+                </div>
+
+                <video id="cameraVideo" autoplay playsinline webkit-playsinline muted style="object-fit: cover; width: 100%; height: 100%;"></video>
+
+                <!-- Pratinjau Foto Selfie Diam -->
+                <img id="cameraStillPreview" class="camera-still-preview hidden" alt="Pratinjau Foto Wajah Presensi">
+
+                <div class="viewfinder-vignette"></div>
+            </div>
+
+            <!-- Hidden Native Selfie Camera Fallback Input (Langsung Buka Kamera Bawaan HP jika WebRTC Terkendala) -->
+            <input type="file" id="cameraNativeInput" accept="image/*" capture="user" onchange="handleNativeCameraCapture(event)" class="hidden">
+
+            <div class="camera-top-bar">
+                <button type="button" onclick="closeModal('modalAbsen')" class="btn-camera-glass-circle"
+                    title="Kembali / Tutup">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <div class="clock-mode-pill-container">
+                    <button type="button" id="btnModeClockIn" onclick="setAttendanceMode('IN')"
+                        class="clock-mode-btn active-in">
+                        <i class="fa-solid fa-sun text-xs text-amber-300"></i>
+                        <span>Clock In</span>
+                    </button>
+                    <button type="button" id="btnModeClockOut" onclick="setAttendanceMode('OUT')" class="clock-mode-btn">
+                        <i class="fa-solid fa-moon text-xs"></i>
+                        <span>Clock Out</span>
+                    </button>
+                </div>
+
+                <button type="button" onclick="detectLocation()" class="btn-camera-glass-circle" title="Refresh GPS">
+                    <i class="fa-solid fa-location-crosshairs text-xs text-emerald-400"></i>
+                </button>
+            </div>
+
+            <div class="face-biometric-hud relative">
+                <div class="face-silhouette-svg-wrap">
+                    <svg viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="face-contour-svg">
+                        <ellipse cx="130" cy="155" rx="105" ry="140" stroke="#ffffff" stroke-width="2.5"
+                            stroke-dasharray="10 5" stroke-opacity="0.88" />
+                        <ellipse cx="130" cy="155" rx="105" ry="140" stroke="#38bdf8" stroke-width="1.5"
+                            stroke-opacity="0.5" />
+                        <path d="M 27 150 Q 130 196 233 150" stroke="#ffffff" stroke-width="3" stroke-linecap="round"
+                            stroke-opacity="0.95" />
+                        <path d="M 95 264 Q 130 286 165 264" stroke="rgba(255,255,255,0.75)" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+
+                <!-- Tombol Utama Buka Kamera Selfie HP (Label Native Camera - Terbukti 100% Berhasil di HP) -->
+                <label for="cameraNativeInput" id="btnTapToActivateCamera" class="btn-activate-camera-prompt hidden"
+                    onclick="handleCameraActivationClick(event)" aria-label="Buka Kamera Selfie HP">
+                    <div class="prompt-icon">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <span id="txtPromptTitle">Buka Kamera Selfie HP</span>
+                    <span id="txtPromptSubtitle" class="text-[10px] text-cyan-300 font-normal">Ketuk untuk Ambil Foto Presensi</span>
+                </label>
+
+                <div class="biometric-circular-progress">
+                    <div class="progress-ring-box">
+                        <svg class="progress-ring-svg" viewBox="0 0 68 68">
+                            <circle class="progress-ring-circle-bg" cx="34" cy="34" r="30" />
+                            <circle id="biometricRingVal" class="progress-ring-circle-val" cx="34" cy="34" r="30" />
+                        </svg>
+                        <span id="biometricRingText" class="progress-ring-text">80%</span>
+                    </div>
+
+                    <p id="txtBiometricInstruction" class="face-instruction-text">
+                        Please, hold your phone
+                    </p>
+
+                    <div class="gps-live-badge">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span id="txtGpsLiveStatus">GPS Aktif</span>
+                        <span class="text-white/40">•</span>
+                        <span id="txtGpsLiveCoord" class="font-mono text-[9px] text-gray-300">-6.3549, 106.2329</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="camera-bottom-dock-wrap">
+                <div class="biometric-cyan-dock">
+                    <button type="button" onclick="switchCameraFacing()" class="dock-action-btn"
+                        title="Putar Kamera">
+                        <i class="fa-solid fa-camera-rotate"></i>
+                    </button>
+
+                    <button type="button" onclick="triggerScreenLight()" class="dock-action-btn"
+                        title="Flash">
+                        <i class="fa-regular fa-lightbulb"></i>
+                    </button>
+
+                    <button type="button" id="btnShutterCapture" onclick="captureBiometricSelfie()" class="dock-shutter-btn"
+                        title="Jepret Foto">
+                        <i class="fa-solid fa-expand"></i>
+                    </button>
+
+                    <label for="cameraFileInput" class="dock-action-btn cursor-pointer" title="Galeri">
+                        <i class="fa-regular fa-image"></i>
+                    </label>
+                    <input type="file" id="cameraFileInput" accept="image/*" onchange="handleGalleryUpload(event)"
+                        class="hidden">
+
+                    <!-- Buka Kamera Bawaan HP Langsung (Native Camera Fallback) -->
+                    <label for="cameraNativeInput" class="dock-action-btn cursor-pointer"
+                        title="Buka Kamera HP Langsung">
+                        <i class="fa-solid fa-camera"></i>
+                    </label>
+                </div>
+            </div>
+
+            <div id="selfieConfirmCard" class="selfie-confirm-card">
+                <div class="flex items-center justify-between text-white border-b border-white/10 pb-3">
+                    <div class="flex items-center gap-2">
+                        <span id="confirmModeBadge"
+                            class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-check text-[10px]"></i>
+                            <span id="confirmModeText">Clock In (Masuk)</span>
+                        </span>
+                    </div>
+                    <button type="button" onclick="retakeSelfie()"
+                        class="text-xs text-gray-300 hover:text-white flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 transition active:scale-95 cursor-pointer">
+                        <i class="fa-solid fa-rotate-left"></i> Foto Ulang
+                    </button>
+                </div>
+
+                <div class="preview-image-box my-auto">
+                    <img id="selfiePreviewImg" src="" alt="Pratinjau Foto Selfie">
+                    <div class="kb-size-pill">
+                        <i class="fa-solid fa-file-zipper text-[10px]"></i>
+                        <span id="badgeKbSize">-- KB</span>
+                    </div>
+                </div>
+
+                <div class="space-y-3 pt-2">
+                    <div
+                        class="p-3 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-between text-xs text-gray-200 border border-white/10">
+                        <span class="flex items-center gap-1.5 text-gray-300">
+                            <i class="fa-solid fa-location-dot text-red-500"></i> Koordinat GPS:
+                        </span>
+                        <span id="txtGpsConfirmCoord"
+                            class="font-mono text-[11px] bg-black/40 px-2.5 py-1 rounded-lg border border-white/10 text-emerald-300 font-semibold">-6.3549,
+                            106.2329</span>
+                    </div>
+
+                    <div class="flex gap-2.5">
+                        <button type="button" onclick="retakeSelfie()"
+                            class="w-1/3 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-2xl text-xs transition border border-white/15 active:scale-95 cursor-pointer">
+                            Foto Ulang
+                        </button>
+                        <button type="button" id="btnSubmitAbsen" onclick="simulateSubmit()"
+                            class="w-2/3 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold rounded-2xl shadow-xl text-xs flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer">
+                            <i class="fa-solid fa-paper-plane text-xs"></i>
+                            <span class="btn-text">Kirim Clock In</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let cameraStream = null;
+        let currentFacingMode = 'user';
+        let currentAttendanceMode = 'IN';
+        let photoBase64 = null;
+        let photoKbSize = 0;
+        let currentGps = { lat: -6.3549, lng: 106.2329 };
+        let isNativeCameraMode = false;
+
+        function detectLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function (pos) {
+                    currentGps.lat = pos.coords.latitude;
+                    currentGps.lng = pos.coords.longitude;
+                    const fullCoords = pos.coords.latitude.toFixed(4) + ', ' + pos.coords.longitude.toFixed(4);
+                    document.getElementById('txtGpsLiveCoord').innerText = fullCoords;
+                    document.getElementById('txtGpsConfirmCoord').innerText = fullCoords;
+                    document.getElementById('txtGpsLiveStatus').innerText = "GPS Terkunci";
+                }, function () {
+                    document.getElementById('txtGpsLiveStatus').innerText = "GPS Default";
+                });
+            }
+        }
+
+        async function startCameraStream(facing, isUserGesture) {
+            if (facing) currentFacingMode = facing;
+            stopCameraStream();
+
+            const videoEl = document.getElementById('cameraVideo');
+            const promptBtn = document.getElementById('btnTapToActivateCamera');
+            const radarBg = document.getElementById('viewfinderRadar');
+            const stillPreview = document.getElementById('cameraStillPreview');
+            if (!videoEl) return;
+
+            if (stillPreview) stillPreview.classList.add('hidden');
+            if (radarBg) radarBg.classList.remove('hidden');
+
+            if (currentFacingMode === 'environment') {
+                videoEl.classList.add('rear-facing');
+            } else {
+                videoEl.classList.remove('rear-facing');
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                isNativeCameraMode = true;
+                enableNativeCameraPrompt();
+                return;
+            }
+
+            const constraintList = [
+                {
+                    audio: false,
+                    video: {
+                        facingMode: { ideal: currentFacingMode },
+                        width: { ideal: 720 },
+                        height: { ideal: 1280 }
+                    }
+                },
+                {
+                    audio: false,
+                    video: {
+                        facingMode: currentFacingMode
+                    }
+                },
+                {
+                    audio: false,
+                    video: true
+                }
+            ];
+
+            let stream = null;
+            let lastErr = null;
+
+            for (let i = 0; i < constraintList.length; i++) {
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia(constraintList[i]);
+                    if (stream) break;
+                } catch (err) {
+                    lastErr = err;
+                }
+            }
+
+            if (stream) {
+                cameraStream = stream;
+                videoEl.srcObject = cameraStream;
+                isNativeCameraMode = false;
+                if (promptBtn) promptBtn.classList.add('hidden');
+                if (radarBg) radarBg.classList.add('hidden');
+                videoEl.classList.remove('hidden');
+
+                try {
+                    await videoEl.play();
+                } catch (playErr) {
+                    console.warn(playErr);
+                }
+
+                videoEl.onloadedmetadata = function () {
+                    videoEl.play().catch(() => {});
+                    if (promptBtn) promptBtn.classList.add('hidden');
+                    if (radarBg) radarBg.classList.add('hidden');
+                };
+
+                simulateBiometricMatch();
+            } else {
+                console.log("WebRTC stream dibatasi Permissions Policy. Mengaktifkan Mode Kamera Native HP secara otomatis.");
+                isNativeCameraMode = true;
+                enableNativeCameraPrompt();
+            }
+        }
+
+        function enableNativeCameraPrompt() {
+            const promptBtn = document.getElementById('btnTapToActivateCamera');
+            const titleEl = document.getElementById('txtPromptTitle');
+            const subEl = document.getElementById('txtPromptSubtitle');
+            const instrEl = document.getElementById('txtBiometricInstruction');
+            const radarBg = document.getElementById('viewfinderRadar');
+            const videoEl = document.getElementById('cameraVideo');
+
+            if (videoEl) videoEl.classList.add('hidden');
+            if (radarBg) radarBg.classList.remove('hidden');
+
+            if (promptBtn) {
+                promptBtn.classList.remove('hidden');
+                if (titleEl) titleEl.innerText = "Buka Kamera Selfie HP";
+                if (subEl) subEl.innerText = "Ketuk untuk Ambil Foto Presensi";
+            }
+            if (instrEl) {
+                instrEl.innerText = "Ketuk tombol untuk selfie presensi";
+            }
+        }
+
+        function handleCameraActivationClick(event) {
+            if (!cameraStream || isNativeCameraMode) {
+                triggerNativeCamera();
+            }
+        }
+
+        function triggerNativeCamera() {
+            const nativeInput = document.getElementById('cameraNativeInput');
+            if (nativeInput) {
+                try {
+                    nativeInput.value = '';
+                    nativeInput.click();
+                } catch (err) {
+                    console.warn("triggerNativeCamera error:", err);
+                }
+            } else {
+                const fileInput = document.getElementById('cameraFileInput');
+                if (fileInput) fileInput.click();
+            }
+        }
+
+        function handleNativeCameraCapture(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const tempImg = new Image();
+                tempImg.onload = function () {
+                    const res = compressPhotoToKB(tempImg, 800, 0.74);
+                    photoBase64 = res.dataUrl;
+                    photoKbSize = res.kbSize;
+
+                    displayCapturedSelfie(photoBase64, photoKbSize);
+                };
+                tempImg.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function displayCapturedSelfie(dataUrl, kbSize) {
+            const stillPreview = document.getElementById('cameraStillPreview');
+            const videoEl = document.getElementById('cameraVideo');
+            const radarBg = document.getElementById('viewfinderRadar');
+            const promptBtn = document.getElementById('btnTapToActivateCamera');
+
+            if (stillPreview) {
+                stillPreview.src = dataUrl;
+                stillPreview.classList.remove('hidden');
+            }
+            if (videoEl) videoEl.classList.add('hidden');
+            if (radarBg) radarBg.classList.add('hidden');
+            if (promptBtn) promptBtn.classList.add('hidden');
+
+            const flash = document.getElementById('cameraFlash');
+            if (flash) {
+                flash.classList.add('do-flash');
+                setTimeout(() => flash.classList.remove('do-flash'), 140);
+            }
+
+            setBiometricProgress(100);
+            const instr = document.getElementById('txtBiometricInstruction');
+            if (instr) instr.innerText = "Wajah Terverifikasi 100%!";
+
+            const prevImg = document.getElementById('selfiePreviewImg');
+            if (prevImg) prevImg.src = dataUrl;
+
+            const badge = document.getElementById('badgeKbSize');
+            if (badge) badge.innerText = kbSize + ' KB (Terkonpresi)';
+
+            const coordConfirm = document.getElementById('txtGpsConfirmCoord');
+            if (coordConfirm) {
+                coordConfirm.innerText = (currentGps.lat ? currentGps.lat.toFixed(4) : '-6.3549') + ', ' + (currentGps.lng ? currentGps.lng.toFixed(4) : '106.2340');
+            }
+
+            const confirmCard = document.getElementById('selfieConfirmCard');
+            if (confirmCard) confirmCard.classList.add('active');
+        }
+
+        function stopCameraStream() {
+            if (cameraStream) {
+                try {
+                    cameraStream.getTracks().forEach(track => track.stop());
+                } catch (e) { }
+                cameraStream = null;
+            }
+            const videoEl = document.getElementById('cameraVideo');
+            if (videoEl) videoEl.srcObject = null;
+            const promptBtn = document.getElementById('btnTapToActivateCamera');
+            if (promptBtn) promptBtn.classList.add('hidden');
+        }
+
+        function switchCameraFacing() {
+            currentFacingMode = (currentFacingMode === 'user' ? 'environment' : 'user');
+            startCameraStream(currentFacingMode);
+        }
+
+        function triggerScreenLight() {
+            const flash = document.getElementById('cameraFlash');
+            if (flash) {
+                flash.classList.add('do-flash');
+                setTimeout(() => flash.classList.remove('do-flash'), 1200);
+            }
+        }
+
+        function setBiometricProgress(percent) {
+            const ringVal = document.getElementById('biometricRingVal');
+            const ringText = document.getElementById('biometricRingText');
+            const maxOffset = 188.5;
+            const validPct = Math.min(100, Math.max(0, percent));
+            const offset = maxOffset - (maxOffset * (validPct / 100));
+
+            if (ringVal) ringVal.style.strokeDashoffset = offset;
+            if (ringText) ringText.innerText = Math.round(validPct) + '%';
+        }
+
+        function simulateBiometricMatch() {
+            setBiometricProgress(15);
+            const instr = document.getElementById('txtBiometricInstruction');
+            if (instr) instr.innerText = "Mendeteksi wajah...";
+
+            setTimeout(() => {
+                setBiometricProgress(50);
+                if (instr) instr.innerText = "Menyelaraskan sudut wajah...";
+                setTimeout(() => {
+                    setBiometricProgress(80);
+                    if (instr) instr.innerText = "Please, hold your phone";
+                }, 350);
+            }, 250);
+        }
+
+        function compressPhotoToKB(sourceEl, maxWidth, quality) {
+            maxWidth = maxWidth || 800;
+            quality = quality || 0.74;
+
+            let canvas = document.getElementById('compressionCanvas');
+            if (!canvas) {
+                canvas = document.createElement('canvas');
+                canvas.id = 'compressionCanvas';
+                document.body.appendChild(canvas);
+            }
+
+            let sw = sourceEl.videoWidth || sourceEl.naturalWidth || sourceEl.width || 640;
+            let sh = sourceEl.videoHeight || sourceEl.naturalHeight || sourceEl.height || 480;
+
+            let tw = sw;
+            let th = sh;
+            if (tw > maxWidth) {
+                th = Math.round((th * maxWidth) / tw);
+                tw = maxWidth;
+            }
+
+            canvas.width = tw;
+            canvas.height = th;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, tw, th);
+
+            if (currentFacingMode === 'user' && (sourceEl.tagName === 'VIDEO' || sourceEl.id === 'cameraVideo')) {
+                ctx.translate(tw, 0);
+                ctx.scale(-1, 1);
+            }
+
+            ctx.drawImage(sourceEl, 0, 0, tw, th);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            const base64Clean = dataUrl.split(',')[1] || '';
+            const kbSize = Math.round((base64Clean.length * 3 / 4) / 1024);
+
+            return {
+                dataUrl: dataUrl,
+                kbSize: kbSize
+            };
+        }
+
+        function captureBiometricSelfie() {
+            const videoEl = document.getElementById('cameraVideo');
+
+            if (!videoEl || !videoEl.videoWidth || videoEl.videoWidth <= 0 || !cameraStream || isNativeCameraMode) {
+                triggerNativeCamera();
+                return;
+            }
+
+            const flash = document.getElementById('cameraFlash');
+            if (flash) {
+                flash.classList.add('do-flash');
+                setTimeout(() => flash.classList.remove('do-flash'), 120);
+            }
+
+            setBiometricProgress(100);
+            const instr = document.getElementById('txtBiometricInstruction');
+            if (instr) instr.innerText = "Wajah Terverifikasi 100%!";
+
+            setTimeout(() => {
+                const res = compressPhotoToKB(videoEl, 800, 0.74);
+                photoBase64 = res.dataUrl;
+                photoKbSize = res.kbSize;
+
+                displayCapturedSelfie(photoBase64, photoKbSize);
+            }, 180);
+        }
+
+        function retakeSelfie() {
+            photoBase64 = null;
+            photoKbSize = 0;
+            const confirmCard = document.getElementById('selfieConfirmCard');
+            if (confirmCard) confirmCard.classList.remove('active');
+
+            const stillPreview = document.getElementById('cameraStillPreview');
+            if (stillPreview) {
+                stillPreview.src = '';
+                stillPreview.classList.add('hidden');
+            }
+
+            const nativeInput = document.getElementById('cameraNativeInput');
+            if (nativeInput) nativeInput.value = '';
+
+            if (cameraStream && !isNativeCameraMode) {
+                const videoEl = document.getElementById('cameraVideo');
+                if (videoEl) videoEl.classList.remove('hidden');
+                simulateBiometricMatch();
+            } else {
+                enableNativeCameraPrompt();
+                setBiometricProgress(80);
+                const instr = document.getElementById('txtBiometricInstruction');
+                if (instr) instr.innerText = "Please, hold your phone";
+                triggerNativeCamera();
+            }
+        }
+
+        function handleGalleryUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const tempImg = new Image();
+                tempImg.onload = function () {
+                    const res = compressPhotoToKB(tempImg, 800, 0.74);
+                    photoBase64 = res.dataUrl;
+                    photoKbSize = res.kbSize;
+
+                    displayCapturedSelfie(photoBase64, photoKbSize);
+                };
+                tempImg.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function setAttendanceMode(mode) {
+            currentAttendanceMode = mode || 'IN';
+            const btnIn = document.getElementById('btnModeClockIn');
+            const btnOut = document.getElementById('btnModeClockOut');
+            const modeBadge = document.getElementById('confirmModeBadge');
+            const modeText = document.getElementById('confirmModeText');
+            const submitBtn = document.getElementById('btnSubmitAbsen');
+
+            if (currentAttendanceMode === 'IN') {
+                btnIn.className = 'clock-mode-btn active-in';
+                btnOut.className = 'clock-mode-btn';
+                modeBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5';
+                modeText.innerText = 'Clock In (Masuk)';
+                submitBtn.className = 'w-2/3 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold rounded-2xl shadow-xl text-xs flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer';
+                submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane text-xs"></i> <span class="btn-text">Kirim Clock In</span>';
+            } else {
+                btnIn.className = 'clock-mode-btn';
+                btnOut.className = 'clock-mode-btn active-out';
+                modeBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-500/20 text-red-300 border border-red-500/40 flex items-center gap-1.5';
+                modeText.innerText = 'Clock Out (Pulang)';
+                submitBtn.className = 'w-2/3 py-3.5 bg-gradient-to-r from-red-600 to-red-700 text-white font-bold rounded-2xl shadow-xl text-xs flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer';
+                submitBtn.innerHTML = '<i class="fa-solid fa-person-walking-arrow-right text-xs"></i> <span class="btn-text">Kirim Clock Out</span>';
+            }
+        }
+
+        function simulateSubmit() {
+            alert("Presensi " + (currentAttendanceMode === 'IN' ? 'Clock In' : 'Clock Out') + " Berhasil!\nFoto terkompresi: " + photoKbSize + " KB.");
+            retakeSelfie();
+            closeModal('modalAbsen');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+            stopCameraStream();
+            retakeSelfie();
+        }
+
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', function () {
+            detectLocation();
+            startCameraStream('user');
+        });
+    </script>
+</body>
+
+</html>
