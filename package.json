@@ -7,7 +7,12 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "verify": "node -e \"const fs=require('fs'),vm=require('vm');const j=fs.readFileSync('js.html','utf8').replace(/^\\s*<script[^>]*>|<\\/script>\\s*$/gi,'');new vm.Script(j);console.log('OK: js.html syntax valid');\"",
-    "push": "git-push.bat"
+    "push": "git-push.bat",
+    "push:all": "push-all.bat",
+    "gas:login": "node node_modules/@google/clasp/build/src/index.js login",
+    "gas:status": "node node_modules/@google/clasp/build/src/index.js status",
+    "gas:push": "npm.cmd run verify && node node_modules/@google/clasp/build/src/index.js push",
+    "gas:deployments": "node node_modules/@google/clasp/build/src/index.js deployments"
   },
   "keywords": [
     "hris",
@@ -18,5 +23,8 @@
     "qudwatul-ummah"
   ],
   "author": "BUSdigit",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "@google/clasp": "^3.4.1"
+  }
 }

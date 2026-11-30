@@ -1,0 +1,17 @@
+# Abaikan semua file secara default, lalu izinkan HANYA file Google Apps Script
+**/**
+
+# Manifest & Backend GAS (.gs)
+!appsscript.json
+!code.gs
+!setup.gs
+!FirestoreAdapter.gs
+!MigrateToFirestore.gs
+!QuotaMonitor.gs
+
+# Frontend HTML Service Templates (.html)
+!index.html
+!css.html
+!views.html
+!modals.html
+!js.html
