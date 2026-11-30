@@ -31,6 +31,12 @@
     })();
   </script>
 
+  <!-- Fallback anti-blank-putih jika dibuka pada hosting statis (mis. GitHub Pages mode branch) -->
+  <style>
+    body { background-color: #070913; }
+    .floating-particles-toggle { display: none; }
+  </style>
+
   <!-- Inklusi Styling CSS & Font tokens -->
   <?!= include('css'); ?>
 </head>
@@ -82,6 +88,15 @@
 
   <!-- Inklusi JavaScript Controller & State Management -->
   <?!= include('js'); ?>
+
+  <!-- Smart Static Fallback: Jika template GAS tidak dieksekusi (mis. GitHub Pages root), alihkan instan ke PWA shell ./vercel/index.html -->
+  <script>
+    (function () {
+      if (!document.getElementById('viewLanding') && !document.getElementById('viewLogin')) {
+        window.location.replace('./vercel/index.html' + (window.location.search || '') + (window.location.hash || ''));
+      }
+    })();
+  </script>
 
 </body>
 
